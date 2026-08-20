@@ -1,6 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { hero, auscep } from "@/lib/content";
+import { hero } from "@/lib/content";
 
 export function ImpactStats() {
   return (
@@ -27,22 +27,6 @@ export function ImpactStats() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal className="mt-10 border-t border-border pt-8">
-          <p className="text-xs uppercase tracking-[0.18em] text-fg-subtle">
-            From the AUSCEP program
-          </p>
-          <ul className="mt-5 grid gap-3 sm:grid-cols-3">
-            {auscep.outcomes.map((o) => (
-              <li
-                key={o}
-                className="flex gap-3 text-sm text-fg-muted before:mt-2 before:h-1 before:w-1 before:shrink-0 before:rounded-full before:bg-brand-blue"
-              >
-                {o}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
       </Container>
     </section>
   );

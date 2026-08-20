@@ -10,7 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { getRecentArticles, formatDate } from "@/lib/blog";
 
 export const metadata: Metadata = {
-  title: "Insights",
+  title: "Resources",
   description:
     "Playbooks, interviews, field notes, and essays on clinical entrepreneurship. Written for founders, advisors, investors, and operators with a clinical background.",
 };
@@ -27,7 +27,7 @@ export default function BlogIndexPage() {
         <section className="relative isolate overflow-hidden pt-12 pb-12 md:pt-20 md:pb-16">
           <Container>
             <Reveal className="max-w-3xl">
-              <span className="eyebrow">Insights</span>
+              <span className="eyebrow">Resources</span>
               <h1 className="h-display mt-4 text-display-xl balance">
                 Playbooks for clinicians who build.
               </h1>

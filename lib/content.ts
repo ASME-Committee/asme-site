@@ -9,11 +9,16 @@
 export const site = {
   name: "ASME",
   fullName: "Australian Society for Medical Entrepreneurship & Innovation",
-  tagline: "A home for clinician entrepreneurs.",
+  tagline: "A home for clinician innovators.",
   description:
     "Build, invest, and shape the future of healthcare. Without leaving clinical practice behind.",
   url: "https://asme.org.au",
   email: "info@asme.org.au",
+  linkedin:
+    "https://www.linkedin.com/company/australian-society-for-medical-entrepreneurship-innovation-asme/",
+  // Internal membership page (the on-site replica of the Airtable form).
+  joinPath: "/join",
+  // Original Airtable form — kept for wiring up form submission later.
   joinUrl: "https://airtable.com/appJvGdxRMBwIzthp/shrH2JDdg2Lf9xOvr",
 } as const;
 
@@ -25,26 +30,30 @@ export type NavItem = {
 
 export const nav: NavItem[] = [
   { label: "About", href: "/about" },
+  { label: "Driving Change", href: "/systems-change" },
   { label: "Programs", href: "/programs" },
   { label: "Events", href: "/events" },
-  { label: "Insights", href: "/insights" },
+  { label: "Resources", href: "/insights" },
   { label: "Community", href: "/community" },
   { label: "Partners", href: "/partners" },
 ];
 
 export const hero = {
   eyebrow: "For clinicians who build",
-  headline: "A home for clinician entrepreneurs.",
-  sub: "Doctors, nurses, allied health, pharmacists, students. Build, invest, and shape the future of healthcare without leaving clinical practice behind.",
+  headline: "A home for clinician innovators.",
+  sub: "ASME isn't just helping clinicians innovate. It's making innovation, entrepreneurship and enterprise a natural part of a clinician's role.",
   primaryCta: {
-    label: "Join the community",
-    href: "https://airtable.com/appJvGdxRMBwIzthp/shrH2JDdg2Lf9xOvr",
+    label: "Join ASME",
+    href: "/join",
   },
   secondaryCta: { label: "Explore AUSCEP", href: "#auscep" },
+  // Only "2,000+ Clinicians" is a verified ASME-wide figure. The other two are
+  // verified AUSCEP Impact Report numbers, labelled as such so they aren't read
+  // as ASME-wide. Swap in genuine ASME-wide "raised"/"lives" figures when available.
   metrics: [
     { value: "2,000+", label: "Clinicians" },
-    { value: "$100M+", label: "Raised" },
-    { value: "100k+", label: "Lives impacted" },
+    { value: "$32M", label: "Grant funding (AUSCEP)" },
+    { value: "46K", label: "Lives impacted (AUSCEP)" },
   ],
 } as const;
 
@@ -61,6 +70,153 @@ export const manifesto = {
   ],
 } as const;
 
+/**
+ * The single documentary photograph on the home page, sitting directly under
+ * the manifesto. The manifesto claims a room full of clinicians; this is the
+ * room. Caption stays descriptive rather than naming a program or a venue,
+ * because neither is verified. Tighten it once provenance is confirmed.
+ */
+export const roomBand = {
+  src: "/photos/clinicians-workshop.jpg",
+  alt: "Clinicians seated around a long boardroom table at an ASME session, laptops and notes in front of them, listening to a presenter standing at the far end of the room.",
+  caption: "Clinicians at an ASME session.",
+} as const;
+
+/**
+ * Official vision and purpose statements, provided by ASME.
+ */
+export const visionPurpose = {
+  vision:
+    "A future where medical entrepreneurship & innovation is considered mainstream for clinicians.",
+  purpose:
+    "To inspire and empower clinicians to improve healthcare through innovation, entrepreneurship and enterprise.",
+} as const;
+
+/** Official "who we are" statement for the About page vision section. Carries the
+ *  facts not stated elsewhere: the full society name, founded 2023, a not-for-profit
+ *  medical society, and who it is primarily for. */
+export const whoWeAre =
+  "The Australian Society for Medical Entrepreneurship & Innovation (ASME) is a not-for-profit medical society founded in 2023 that recognises the unique position of clinicians to identify challenges and opportunities to drive advancements in healthcare. While initially focussed on doctors, it warmly welcomes all clinicians and medical students.";
+
+/** ASME's four organisational goals, shown alongside vision and purpose. */
+export const goals = [
+  "Improve awareness of medical entrepreneurship and innovation as a career option.",
+  "Facilitate an easier pathway for medical innovators and entrepreneurs.",
+  "Fuel economic impact by boosting the number of successful clinician-driven startups and innovations.",
+  "Enhance clinician satisfaction by providing more career variety and options.",
+];
+
+/** SPARC Clinician Innovation Program. Content taken from the Parkville LHSN
+ *  flyer. The program is sold to health services, so the page carries both the
+ *  organisational case and a door for individual clinicians. Dates are not yet
+ *  set: keep `status` honest until they are. */
+export const sparc = {
+  eyebrow: "Coming soon",
+  title: "SPARC",
+  subtitle: "Clinician Innovation Program.",
+  hook: "That idea you have been carrying between shifts deserves more than a conversation in the corridor.",
+  description:
+    "Born from the ARC Global Innovation Centre and delivered across centres around the world, SPARC is a practical, clinician-focused program that helps clinicians turn the problems they see every day into solutions. ASME brings it to Australia.",
+  status: "Dates to be confirmed",
+  foundationPartners:
+    "Launching in Melbourne's Parkville precinct with Peter MacCallum Cancer Centre and Royal Melbourne Hospital.",
+  details: [
+    {
+      title: "10 week program",
+      body: "A focused program designed to fit around clinical commitments.",
+      glyph: "clock",
+    },
+    {
+      title: "Eight education sessions",
+      body: "Virtual and in-person workshops covering the full innovation journey, from problem definition to implementation.",
+      glyph: "book",
+    },
+    {
+      title: "Mentorship",
+      body: "One-on-one and group mentoring from experienced clinician innovators, entrepreneurs and industry experts.",
+      glyph: "users",
+    },
+    {
+      title: "Introductions & networking",
+      body: "Connect with local and global SPARC alumni, healthcare innovators and the ARC Innovation network.",
+      glyph: "network",
+    },
+    {
+      title: "Tailored to your organisation",
+      body: "Focus customised to your needs and priorities. Flexible cohort size up to 20 participants.",
+      glyph: "target",
+    },
+    {
+      title: "CPD accreditation under review",
+      body: "Intended to form part of your clinicians' CPD requirements.",
+      glyph: "award",
+    },
+  ],
+  /** The institutional case. SPARC is bought by health services, not individuals. */
+  benefits: [
+    "Frontline-driven innovation leads to meaningful operational and clinical improvements.",
+    "Position your organisation as forward-thinking and clinician-empowered.",
+    "Add variety, creativity and purpose beyond day-to-day work, reducing burnout.",
+    "Signal that innovation is supported and valued across the organisation.",
+    "Bring clinicians together across departments with a shared innovation mindset.",
+    "Focus the program on real challenges with tangible, actionable outcomes.",
+    "Generate new devices, digital products, care models and partnerships with sustainable benefit.",
+  ],
+  benefitTitles: [
+    "Improve efficiency & patient outcomes",
+    "Enhance reputation & attract talent",
+    "Engage, empower & retain clinicians",
+    "Build a culture of innovation",
+    "Strengthen collaboration",
+    "Support your strategic priorities",
+    "Create long-term value",
+  ],
+} as const;
+
+/** Announcements: short, dated items that link out to the page where the fact
+ *  permanently lives (a partnership goes to Partners, a program to Programs).
+ *  Deliberately lightweight so they actually get published. Newest first is not
+ *  required; both surfaces sort by date.
+ *
+ *  TODO: the two dates below are placeholders set to the day this feed was
+ *  built. Replace them with the real announcement dates before going live. */
+export type Announcement = {
+  /** ISO date, e.g. "2026-08-12". Sorted on, and displayed. */
+  date: string;
+  kind: "Event" | "Program" | "Partnership" | "Update";
+  title: string;
+  blurb: string;
+  href: string;
+};
+
+export const announcements: Announcement[] = [
+  // Bionics Institute leads the feed. Both items still carry the same
+  // placeholder date, and Array.prototype.sort is stable, so source order is
+  // what puts this first today. Once the real dates land, date order takes
+  // over and this ordering comment stops mattering.
+  {
+    date: "2026-08-20", // TODO: real date
+    kind: "Partnership",
+    title: "Bionics Institute joins ASME as a partner",
+    blurb:
+      "One of Australia's leading medical research institutes joins the network supporting clinician-led innovation.",
+    href: "/partners",
+  },
+  {
+    date: "2026-08-20", // TODO: real date
+    kind: "Program",
+    title: "SPARC comes to Melbourne's Parkville precinct",
+    blurb:
+      "ASME will deliver the SPARC Clinician Innovation Program with Peter MacCallum Cancer Centre and Royal Melbourne Hospital.",
+    href: "/programs#sparc",
+  },
+];
+
+/** Newest first. Used by both the home band and the Insights feed. */
+export const announcementsByDate = [...announcements].sort((a, b) =>
+  b.date.localeCompare(a.date),
+);
+
 export const whatWeDo = [
   {
     title: "Network",
@@ -71,7 +227,7 @@ export const whatWeDo = [
   {
     title: "Programs",
     blurb:
-      "AUSCEP and structured tracks that take you from idea to first cheque to scaled company.",
+      "SPARC brings world-class innovation training inside your hospital. AUSCEP took four cohorts from idea to venture.",
     glyph: "compass",
   },
   {
@@ -183,11 +339,12 @@ export const pathways: Pathway[] = [
 ];
 
 export const auscep = {
-  eyebrow: "Flagship program",
+  eyebrow: "Delivered 2023 to 2026",
   title: "AUSCEP",
   subtitle: "The Australian Clinical Entrepreneur Program.",
+  closed: true,
   description:
-    "ASME's flagship clinical entrepreneur program, delivered with MTPConnect across four cohorts. Over 12 months it took clinicians from idea to venture through workshops, mentorship, and a showcase to investors and partners. Its alumni and their companies fill the startup directory.",
+    "ASME's flagship clinical entrepreneur program, delivered with MTPConnect across four cohorts from 2023 to 2026. Over 12 months it took clinicians from idea to venture through workshops, mentorship, and a showcase to investors and partners. AUSCEP is now complete. Its alumni and their companies fill the startup directory, and its results are the foundation everything ASME does next is built on.",
   pillars: [
     {
       title: "Build your toolkit",
@@ -206,11 +363,20 @@ export const auscep = {
       body: "A targeted network of collaborators, investors, and partners. Forums designed to unlock pilots, funding, and partnerships.",
     },
   ],
-  outcomes: [
-    "Four cohorts delivered across VIC, NSW and WA",
-    "$20M+ raised by participants",
-    "18,000 lives impacted across pilots and rollouts",
+  // Verified headline results from the 2024 AUSCEP Impact Report (the two-year
+  // pilot, Cohorts 1 & 2). Numbers taken directly from the report; update when a
+  // newer report is published.
+  stats: [
+    { value: "150+", label: "Clinicians trained, 2023 to 2026" },
+    { value: "$32M", label: "Grant funding secured" },
+    { value: "46K", label: "Patient lives impacted" },
+    { value: "138", label: "New partnerships formed" },
   ],
+  report: {
+    label: "Read the AUSCEP Impact Report",
+    href: "/auscep-impact-report-2024.pdf",
+    note: "Clinician total covers all four cohorts. Grant funding, lives impacted, and partnership figures are from AUSCEP's two-year pilot (Cohorts 1 & 2), as published in the 2024 Impact Report.",
+  },
 } as const;
 
 /** Real AUSCEP cohort participants from asme.org.au/startup-directory. */
@@ -365,9 +531,21 @@ export const testimonials: Testimonial[] = [
 
 export type Eventish = {
   title: string;
-  type: "Dinner" | "Roundtable" | "Pitch night" | "Workshop" | "Demo day" | "Hackathon";
-  city: "Sydney" | "Melbourne" | "Brisbane" | "Perth" | "Adelaide" | "Online";
-  date: string;
+  type:
+    | "Conference"
+    | "Dinner"
+    | "Roundtable"
+    | "Pitch night"
+    | "Workshop"
+    | "Demo day"
+    | "Hackathon"
+    | "Webinar";
+  // Who runs it: an ASME-hosted event, or one we curate from the wider
+  // clinician-innovation ecosystem. Drives the badge on each card.
+  host: "ASME" | "Ecosystem";
+  city?: "Sydney" | "Melbourne" | "Brisbane" | "Gold Coast" | "Perth" | "Adelaide" | "Online";
+  date: string; // human display string, e.g. "Jun 12, 2026"
+  start: string; // ISO date (first day) used for sorting, e.g. "2026-06-12"
   blurb: string;
   upcoming: boolean;
   href?: string;
@@ -375,47 +553,30 @@ export type Eventish = {
 
 export const events: Eventish[] = [
   {
-    title: "Healthcare x AI Hackathon",
-    type: "Hackathon",
-    city: "Sydney",
-    date: "Jul 18-19, 2026",
+    title: "Creative Careers in Medicine Conference",
+    type: "Conference",
+    host: "Ecosystem",
+    city: "Gold Coast",
+    date: "Sep 4-5, 2026",
+    start: "2026-09-04",
     blurb:
-      "A healthcare and AI hackathon at Stone & Chalk. Grand prize is $10,000 USD in OpenAI API credits plus 3 months of Base44 builder tier. Come build something in health, or bring what you are already building.",
+      "CCIM 2026: Metamorphosis. Two days at QT Gold Coast on career pathways beyond traditional practice, spanning entrepreneurship, innovation, leadership, research, and creative pursuits for doctors.",
     upcoming: true,
-    href: "https://luma.com/mlai-8obe",
+    href: "https://creativecareersinmedicine.com/conference/",
   },
   {
-    title: "Founder & Investor dinner",
-    type: "Dinner",
-    city: "Sydney",
-    date: "Jun 12, 2026",
-    blurb: "Twelve clinician founders, twelve investors, one table. Application required.",
-    upcoming: true,
-  },
-  {
-    title: "Pitch Night",
-    type: "Pitch night",
-    city: "Melbourne",
-    date: "Jun 26, 2026",
-    blurb: "Six AUSCEP companies pitch live to Australia's most active health investors.",
-    upcoming: true,
-  },
-  {
-    title: "Operator office hours",
+    title: "AI in Healthcare",
     type: "Workshop",
-    city: "Online",
-    date: "Jul 03, 2026",
-    blurb: "Equity, comp, and the real maths of joining a Series A health-tech as employee number five.",
+    host: "ASME",
+    date: "October 2026",
+    start: "2026-10-01",
+    blurb:
+      "An ASME workshop on AI in healthcare, run for members of RACMA (the Royal Australasian College of Medical Administrators). Exact date to be confirmed.",
     upcoming: true,
   },
-  {
-    title: "AUSCEP Demo Day",
-    type: "Demo day",
-    city: "Sydney",
-    date: "Mar 14, 2026",
-    blurb: "30 clinician founders. 11 investors in the room. Five term sheets in the week that followed.",
-    upcoming: false,
-  },
+  // Add more events below. host: "ASME" for events ASME runs, "Ecosystem" for
+  // curated external ones. `start` is an ISO date (first day) used for sorting;
+  // `date` is the human display string. Set `upcoming: false` once it has passed.
 ];
 
 /**
@@ -429,89 +590,164 @@ export type Partner = {
   className?: string; // optional sizing override
 };
 
-export const partners: Partner[] = [
+
+/**
+ * Tiered partnership groups for the Partners page, from the ASME Partnership
+ * Framework. Each group has one or more sub-tiers. `logo` is optional — orgs
+ * without a logo file render as a name-card; drop a logo into public/partners/
+ * and add the path to swap it in.
+ */
+export type PartnerOrg = {
+  name: string;
+  logo?: string;
+  href?: string;
+  /** Optional per-logo size cap override (Tailwind classes) for optical balance
+   *  — e.g. compact/square logos that need a taller cap than the default. */
+  logoClass?: string;
+};
+export type PartnerSubtier = { label?: string; featured?: boolean; orgs: PartnerOrg[] };
+export type PartnerGroup = {
+  tier: string;
+  tagline: string;
+  description: string;
+  subtiers: PartnerSubtier[];
+};
+
+export const partnerGroups: PartnerGroup[] = [
   {
-    name: "MTPConnect",
-    logo: "/partners/mtpconnect.png",
-    href: "https://www.mtpconnect.org.au",
+    tier: "Industry Partners",
+    tagline: "Financial and strategic backing",
+    description:
+      "Industry organisations that provide financial support and play an active role in strengthening Australia's healthcare innovation ecosystem.",
+    subtiers: [
+      {
+        label: "Principal Industry Partner",
+        featured: true,
+        orgs: [{ name: "DBG Health", logo: "/partners/dbg-health.svg", href: "https://www.dbghealth.com.au" }],
+      },
+      {
+        label: "Supporting Industry Partners",
+        orgs: [
+          { name: "Square Peg Capital", logo: "/partners/square-peg.jpg", href: "https://www.squarepegcap.com" },
+          { name: "Tricorian Life", logo: "/partners/tricorian-life.svg", href: "https://www.tricorian.com" },
+          { name: "Prac3 Group", logo: "/partners/prac3-group.webp", href: "https://prac3.com.au" },
+          { name: "Loop Marketing", logo: "/partners/loop-marketing.png" },
+        ],
+      },
+    ],
   },
   {
-    name: "LaunchVic",
-    logo: "/partners/launchvic.png",
-    href: "https://launchvic.org",
+    tier: "Institutional Partners",
+    tagline: "Advancing innovation from within",
+    description:
+      "Hospitals, health services, universities, medical colleges, and research institutes advancing clinician innovation within their organisations.",
+    subtiers: [
+      {
+        orgs: [
+          { name: "The University of Melbourne", logo: "/partners/uni-melbourne.png", href: "https://www.unimelb.edu.au" },
+          { name: "Peter MacCallum Cancer Centre", logo: "/partners/peter-mac.png", href: "https://www.petermac.org", logoClass: "max-h-[44px] max-w-[175px]" },
+          { name: "Royal Australasian College of Medical Administrators", logo: "/partners/racma.svg", href: "https://racma.edu.au", logoClass: "max-h-[60px] max-w-[150px]" },
+          { name: "Bionics Institute", logo: "/partners/bionics-institute.svg", href: "https://www.bionicsinstitute.org", logoClass: "max-h-[54px] max-w-[150px]" },
+        ],
+      },
+    ],
   },
   {
-    name: "The University of Melbourne",
-    logo: "/partners/uni-melbourne.png",
-    href: "https://www.unimelb.edu.au",
-  },
-  {
-    name: "DBG Health",
-    logo: "/partners/dbg-health.png",
-    href: "https://dbghealth.com.au",
-  },
-  {
-    name: "Doctorpreneurs",
-    logo: "/partners/doctorpreneurs.png",
-    href: "https://www.doctorpreneurs.com",
-  },
-  {
-    name: "Heart Foundation",
-    logo: "/partners/heart-foundation.png",
-    href: "https://www.heartfoundation.org.au",
-  },
-  {
-    name: "UNSW Founders",
-    logo: "/partners/unsw-founders.png",
-    href: "https://www.unsw.edu.au/research/founders",
-  },
-  {
-    name: "ARC Innovation at Sheba Medical Center",
-    logo: "/partners/arc.png",
-    href: "https://arc.sheba.gov.il",
-  },
-  {
-    name: "Square Peg Capital",
-    logo: "/partners/square-peg.jpg",
-    href: "https://www.squarepegcap.com",
-  },
-  {
-    name: "ANDHealth",
-    logo: "/partners/andhealth.png",
-    href: "https://www.andhealth.com.au",
-  },
-  {
-    name: "SOPE",
-    logo: "/partners/sope.png",
-    href: "https://sopenet.org",
+    tier: "Ecosystem Collaborators",
+    tagline: "Shared initiatives, here and abroad",
+    description:
+      "Australian and international organisations we work alongside through joint programs, alliances, and knowledge exchange.",
+    subtiers: [
+      {
+        orgs: [
+      { name: "Heart Foundation", logo: "/partners/heart-foundation.png", href: "https://www.heartfoundation.org.au" },
+          { name: "ANDHealth", logo: "/partners/andhealth.png", href: "https://www.andhealth.com.au", logoClass: "max-h-[70px] max-w-[150px]" },
+          { name: "Society of Physician Entrepreneurs", logo: "/partners/sope.png", href: "https://sopenet.org", logoClass: "max-h-[70px] max-w-[150px]" },
+          { name: "ARC Innovation, Sheba", logo: "/partners/arc.png", href: "https://arc.sheba.gov.il" },
+          { name: "Doctorpreneurs", logo: "/partners/doctorpreneurs.png", href: "https://www.doctorpreneurs.com" },
+          { name: "Auscelerate", logo: "/partners/auscelerate.png", href: "https://auscelerate.org" },
+        ],
+      },
+    ],
   },
 ];
 
-/** Endorsements from senior figures in Australian medicine. */
+/** The home page logo marquee is derived from `partnerGroups`, which the Partners
+ *  page renders. The Partners page is the single source of truth, so the two can
+ *  never drift apart. Orgs without a logo file are skipped: the marquee is
+ *  logos only. Duplicates across tiers are collapsed by name. */
+export const partners: Partner[] = Array.from(
+  new Map(
+    partnerGroups
+      .flatMap((g) => g.subtiers.flatMap((s) => s.orgs))
+      .filter((o): o is PartnerOrg & { logo: string } => Boolean(o.logo))
+      .map((o) => [
+        o.name,
+        { name: o.name, logo: o.logo, href: o.href ?? "#", className: o.logoClass },
+      ]),
+  ).values(),
+);
+
+/** Endorsements from senior figures in Australian medicine.
+ *  `badge` marks a formal standing relationship with ASME (patron, ambassador),
+ *  so those people need only appear once on the page rather than getting a
+ *  second card in the roster below.
+ *  `inMemoriam` renders "The late" before the name. We keep endorsements from
+ *  supporters who have died: removing them would erase their support. */
 export type Endorsement = {
   quote: string;
   name: string;
   role: string;
+  badge?: string;
+  inMemoriam?: boolean;
 };
 
 export const endorsements: Endorsement[] = [
   {
     quote:
-      "I have always believed that doctors are uniquely placed to identify problems and see opportunities to improve healthcare. I founded this society to provide a home for all those clinicians who wish to use their training, experience, and skills to make an impact at scale.",
-    name: "Dr. Brandon Carp",
-    role: "President & Founder, ASME",
+      "I wanted to use my medical experience to make an impact on healthcare at scale.",
+    name: "Dr. Sam Hupert",
+    role: "Co-founder and CEO, Pro Medicus",
+    badge: "ASME ambassador",
+  },
+  {
+    quote:
+      "As someone that has chosen a career in health entrepreneurship over clinical medicine, I am excited to launch ASME as a much needed service to help clinicians understand the full breadth of career options in front of them.",
+    name: "Dr. Mike Caristo",
+    role: "Co-founder, Genesis Capital",
+  },
+  {
+    quote:
+      "Medicine and healthcare in Australia must embrace the power of enterprise and the private sector in order to optimise outcomes for the community. This has not been done adequately in Australia to date, so ASME offers a critical opportunity to grow a community of individuals who will ultimately deliver better outcomes locally and around the world.",
+    name: "Professor Vlado Perkovic",
+    role: "Former Dean of Medicine, UNSW",
   },
   {
     quote:
       "ASME is a great initiative for medical graduates and doctors who would like to become entrepreneurs and impact healthcare at scale.",
     name: "Dr. Ben Hurst",
-    role: "CEO, HotDoc",
+    role: "Founder, HotDoc",
   },
   {
     quote:
       "ASME is a key piece of the jigsaw, engaging coalface clinicians in the innovations that will drive tomorrow.",
     name: "Professor Fiona Wood AM",
     role: "Director, Burns WA. Inventor of Spray on Skin",
+    badge: "ASME patron",
+  },
+  {
+    quote:
+      "It is exciting to imagine a future where the pathway to medical entrepreneurship is supported by the work of ASME.",
+    name: "Professor Jane Gunn",
+    role: "Former Dean, Faculty of Medicine, Dentistry and Health Sciences, University of Melbourne",
+    badge: "Founding member",
+  },
+  {
+    quote:
+      "Creation of the ASME will foster the entrepreneurial spirit of our world-class medical researchers by providing a practical network to help bring more innovative health products to market. It's a win-win for better healthcare and Australia's future prosperity.",
+    name: "Dr. Katie Allen",
+    role: "Former Federal Member of Parliament, Public Health Professor and Paediatrician",
+    inMemoriam: true,
   },
 ];
 
@@ -562,7 +798,7 @@ export const personas = [
 export type Person = {
   name: string;
   title: string;
-  group: "Team" | "Committee" | "Patron";
+  group: "Team" | "Patron";
   initials: string;
   /** Path under public/ (rendered via asset()); falls back to initials if unset. */
   photo?: string;
@@ -572,73 +808,107 @@ export type Person = {
 
 export const people: Person[] = [
   // Team
+  { name: "Dr. Brandon Carp", title: "President & Founder", group: "Team", initials: "BC", photo: "/team/brandon-carp.png", linkedin: "https://www.linkedin.com/in/dr-brandon-carp-5819b0a/" },
   { name: "Matt Hallam", title: "Chief Executive Officer", group: "Team", initials: "MH", photo: "/team/matt-hallam.png", linkedin: "https://www.linkedin.com/in/matt-hallam-88572131/" },
-  { name: "Masha Pelipas", title: "AUSCEP Lead", group: "Team", initials: "MP", photo: "/team/masha-pelipas.png", linkedin: "https://www.linkedin.com/in/mariapelipas/" },
-  // Committee
-  { name: "Dr. Brandon Carp", title: "President & Founder", group: "Committee", initials: "BC", photo: "/team/brandon-carp.png", linkedin: "https://www.linkedin.com/in/dr-brandon-carp-5819b0a/" },
-  { name: "Dr. Anna Barker", title: "Company Secretary", group: "Committee", initials: "AB", photo: "/team/anna-barker.jpg", linkedin: "https://www.linkedin.com/in/anna-barker-64649a60/" },
-  { name: "Dr. Lior Rauchberger", title: "Treasurer", group: "Committee", initials: "LR", photo: "/team/lior-rauchberger.png", linkedin: "https://www.linkedin.com/in/lior-rauchberger-2401b64/" },
-  { name: "Dr. Simon Kos", title: "Committee Member", group: "Committee", initials: "SK", photo: "/team/simon-kos.png", linkedin: "https://www.linkedin.com/in/simonkos/" },
-  { name: "Dr. Anu Ganugapati", title: "Committee Member", group: "Committee", initials: "AG", photo: "/team/anu-ganugapati.jpeg", linkedin: "https://www.linkedin.com/in/dr-anu-ganugapati-🩺-3b330a248/" },
+  { name: "Masha Pelipas", title: "Program Delivery", group: "Team", initials: "MP", photo: "/team/masha-pelipas.png", linkedin: "https://www.linkedin.com/in/mariapelipas/" },
+  { name: "Romy Blecher", title: "Marketing and Operations", group: "Team", initials: "RB", photo: "/team/romy-blecher.jpg" },
+  { name: "Jack Edwards", title: "Community Engagement", group: "Team", initials: "JE", photo: "/team/jack-edwards.jpg" },
+  { name: "Dr. Anna Barker", title: "Company Secretary", group: "Team", initials: "AB", photo: "/team/anna-barker.jpg", linkedin: "https://www.linkedin.com/in/anna-barker-64649a60/" },
+  { name: "Dr. Lior Rauchberger", title: "Treasurer", group: "Team", initials: "LR", photo: "/team/lior-rauchberger.png", linkedin: "https://www.linkedin.com/in/lior-rauchberger-2401b64/" },
+  { name: "Dr. Simon Kos", title: "Committee Member", group: "Team", initials: "SK", photo: "/team/simon-kos.png", linkedin: "https://www.linkedin.com/in/simonkos/" },
+  { name: "Dr. Anu Ganugapati", title: "Committee Member", group: "Team", initials: "AG", photo: "/team/anu-ganugapati.jpeg", linkedin: "https://www.linkedin.com/in/dr-anu-ganugapati-🩺-3b330a248/" },
   // Patrons & ambassadors
-  { name: "Prof. Fiona Wood AM", title: "Director, Burns WA", group: "Patron", initials: "FW", photo: "/team/fiona-wood.jpg" },
-  { name: "Prof. Jane Gunn", title: "Dean of Medicine, University of Melbourne", group: "Patron", initials: "JG" },
-  { name: "Dr. Katie Allen", title: "Paediatrician & former Federal MP", group: "Patron", initials: "KA" },
-  { name: "Dr. Grant Blashki", title: "Lead Clinical Advisor, Beyond Blue", group: "Patron", initials: "GB" },
   // Sam Hupert: awaiting a different preferred photo (initials for now).
-  { name: "Dr. Sam Hupert", title: "Ambassador", group: "Patron", initials: "SH", linkedin: "https://www.linkedin.com/in/sam-hupert-53663626/" },
+  { name: "Dr. Sam Hupert", title: "Co-founder and CEO, Pro Medicus", group: "Patron", initials: "SH", linkedin: "https://www.linkedin.com/in/sam-hupert-53663626/" },
   { name: "Dr. Katharine Giles", title: "Ambassador", group: "Patron", initials: "KG", photo: "/team/katharine-giles.jpg", linkedin: "https://www.linkedin.com/in/katharine-giles-64999a8/" },
 ];
 
-/** Advocacy / Our Positions. Placeholder statements for now. */
-export type Position = { title: string; summary: string; placeholder?: boolean };
-export const positions: Position[] = [
+/** ASME's systems-change advocacy: embedding innovation, entrepreneurship and
+ *  enterprise across the medical pipeline — from medical school, through
+ *  hospital training, to the colleges. Surfaced on the About page. */
+export type AdvocacyPillar = {
+  stage: string;
+  title: string;
+  body: string;
+  proof?: string;
+};
+
+export const advocacyPillars: AdvocacyPillar[] = [
   {
-    title: "A CPD home for clinician innovators",
-    summary: "ASME advocates for a suitable CPD Home so that entrepreneurship and innovation activities can count toward AHPRA accreditation and registration.",
+    stage: "Medical school",
+    title: "Innovation in the curriculum",
+    body: "We work with Australia's medical schools to make innovation, entrepreneurship and enterprise a recognised part of how doctors are trained — an extension of clinical practice, not something separate from it.",
+    proof: "Backed by a Joint Statement signed by six leading Australian medical schools.",
   },
   {
-    title: "Backing clinical entrepreneurship",
-    summary: "We support the Australian Clinical Entrepreneur Program (AUSCEP) and the clinicians building ventures through it.",
+    stage: "Hospital training",
+    title: "SPARC inside the hospital",
+    body: "SPARC brings hands-on innovation and entrepreneurship training into hospital training itself, so clinicians can build while they train.",
+    proof: "Taken up by Melbourne's Parkville Precinct, led by Royal Melbourne Hospital and Peter MacCallum Cancer Centre.",
   },
   {
-    title: "Entrepreneurship in the medical curriculum",
-    summary: "We work with medical schools to introduce entrepreneurship and innovation into the curriculum.",
+    stage: "The colleges",
+    title: "A CPD home for innovators",
+    body: "We advocate for a CPD Home so that innovation and entrepreneurship activities count toward AHPRA accreditation and ongoing registration.",
   },
 ];
+
+/** The Joint Statement on Supporting Medical Innovation, Entrepreneurship and
+ *  Enterprise for Australian Medical School Graduates — initiated and
+ *  coordinated by ASME and signed by medical school deans. Institution names
+ *  only (no logos). The signed file itself is held privately and must not be
+ *  published; only this on-page summary is public. Add more signatories here as
+ *  further schools sign. */
+export const jointStatement = {
+  eyebrow: "Joint Statement",
+  title: "Australia's medical school leaders are backing clinician innovation.",
+  intro:
+    "Initiated and coordinated by ASME, the Joint Statement on Supporting Medical Innovation, Entrepreneurship and Enterprise for Australian Medical School Graduates commits its signatories to recognising these as valid career pathways for graduates — and to building awareness, exposure and education of them into medical training.",
+  commitments: [
+    "Recognising medical innovation, entrepreneurship and enterprise as valid career pathways for graduates.",
+    "Exploring opportunities to incorporate awareness, exposure and education of these areas during training.",
+  ],
+  // Signed statement PDF (verified May 2026 signed copy). Drives the "Read the
+  // full statement" link.
+  statementHref: "/asme-joint-statement.pdf",
+  // Each signatory can carry a `logo` under public/partners. The About page
+  // shows the logo when its file exists and falls back to the institution name
+  // as text otherwise, so logos can be dropped in over time.
+  signatories: [
+    { dean: "Professor Jane Gunn", role: "Dean, Faculty of Medicine, Dentistry & Health Sciences", institution: "The University of Melbourne", logo: "/partners/uni-melbourne.png" },
+    { dean: "Professor John Prins", role: "Dean, Faculty of Medicine and Health", institution: "The University of Sydney", logo: "/partners/uni-sydney.svg" },
+    { dean: "Professor Cheryl Jones", role: "Dean of Medicine and Health", institution: "University of New South Wales", logo: "/partners/unsw.png" },
+    { dean: "Professor Ross Coppel", role: "Deputy Dean of Innovation and Strategy, Faculty of Medicine, Nursing & Health Sciences", institution: "Monash University", logo: "/partners/monash.svg" },
+    { dean: "Professor Paul Fitzgerald", role: "Director, School of Medicine and Psychology", institution: "Australian National University", logo: "/partners/anu.svg" },
+    { dean: "Professor Riitta Partanen", role: "Dean of Medical School", institution: "The University of Queensland", logo: "/partners/uq.svg" },
+  ],
+  footnote: "With further medical schools in the process of signing.",
+} as const;
 
 /** Programs surfaced on the Programs page. AUSCEP detail lives in `auscep`. */
 export type ProgramItem = {
   name: string;
   tagline: string;
   body: string;
-  status: "Open" | "Cohort based" | "Coming soon" | "Delivered";
+  status: "Open" | "Cohort based" | "Coming soon" | "In development" | "Delivered";
   href: string;
   placeholder?: boolean;
 };
 
 export const programsList: ProgramItem[] = [
   {
+    name: "SPARC",
+    tagline: "Clinician Innovation Program",
+    body: "A 10-week, clinician-focused program born from the ARC Global Innovation Centre and delivered worldwide, now brought to Australia by ASME. Eight education sessions, mentorship, and a focus tailored to your health service. Launching with Peter MacCallum Cancer Centre and Royal Melbourne Hospital.",
+    status: "Coming soon",
+    href: "#sparc",
+  },
+  {
     name: "AUSCEP",
     tagline: "The Australian Clinical Entrepreneur Program",
-    body: "Our flagship 12-month, part-time program, delivered with MTPConnect across four cohorts. Clinicians across VIC, NSW, and WA combined clinical practice with entrepreneurial fundamentals, mentorship, and a showcase to investors and partners. Their ventures fill the startup directory.",
+    body: "Our 12-month flagship, delivered with MTPConnect across four cohorts from 2023 to 2026. More than 150 clinicians across VIC, NSW and WA combined clinical practice with entrepreneurial training, mentorship, and a showcase to investors. Now complete.",
     status: "Delivered",
     href: "#auscep",
-  },
-  {
-    name: "Internship program",
-    tagline: "Placements in startups, VC, consulting, and corporates",
-    body: "Structured placements that put clinicians inside health-tech companies, investment firms, consultancies, and corporates where clinical credibility is a moat. Currently in development.",
-    status: "Coming soon",
-    href: "/community",
-  },
-  {
-    name: "SPARC",
-    tagline: "Short-form innovation sprint",
-    body: "A shorter, hands-on program for clinicians testing an early idea. Details to be confirmed.",
-    status: "Coming soon",
-    href: "#",
-    placeholder: true,
   },
 ];
 
@@ -664,7 +934,40 @@ export const founderMessage = {
   ],
   name: "Dr Brandon Carp",
   role: "President and Founder, ASME",
+  initials: "BC",
+  photo: "/people/brandon-carp.jpg",
+  portrait: "/people/brandon-carp-portrait.jpg",
+  photoAlt: "Dr Brandon Carp, President and Founder of ASME",
+  pullQuote:
+    "Innovation, entrepreneurship and enterprise have traditionally been viewed as something separate from being a clinician, rather than an extension of it.",
 } as const;
+
+/** Clinician+ webinar series. Recordings hosted off-site; `href` opens the
+ *  recording (or the events page where no recording link exists yet). */
+export type Webinar = { title: string; date: string; blurb: string; href: string };
+export const webinars: Webinar[] = [
+  {
+    title: "StartUp Story-telling",
+    date: "30 March 2025",
+    blurb:
+      "Crafting the story that wins over investors, partners, and early users — how clinician founders frame the problem and the pitch.",
+    href: "https://www.dropbox.com/scl/fi/hgar92thb2xlq3udaxshu/Webinar-1.mp4?rlkey=v5ymyvc03y5otxd3fe5oush7t&st=k2yy7qfd&dl=0",
+  },
+  {
+    title: "Monetising Your Innovation",
+    date: "29 May 2025",
+    blurb:
+      "Turning a clinical idea into revenue — business models, pricing, and the paths to market open to clinician entrepreneurs.",
+    href: "https://www.asme.org.au/events",
+  },
+  {
+    title: "Clinician by day, Startup by night",
+    date: "23 September 2025",
+    blurb:
+      "Building a venture while still in practice — balancing clinical work with the demands of the founder journey.",
+    href: "https://www.dropbox.com/scl/fi/76nasvrn9p9r70u43amx1/webinar-3.mp4?rlkey=c4gist2dm6es7wxd6rd5q3yk3&st=runtmda9&dl=0",
+  },
+];
 
 /** Featured videos for the Insights hub. */
 export type Video = { title: string; youtubeId: string; start?: number; blurb: string };

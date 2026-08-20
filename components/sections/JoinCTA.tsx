@@ -5,16 +5,17 @@ import { ButtonLink } from "@/components/ui/Button";
 import { site } from "@/lib/content";
 
 const bullets = [
-  "Free to join. No clinical-society dues.",
-  "Application reviewed within 5 working days.",
-  "Member intros begin in week one.",
+  "Free to join.",
+  "No clinical-society dues.",
+  "Under a minute to apply.",
 ];
 
 export function JoinCTA() {
   return (
     <section
       id="join"
-      className="relative isolate overflow-hidden bg-brand-ink py-24 md:py-32 text-white"
+      className="relative isolate overflow-hidden py-24 md:py-32 text-white"
+      style={{ backgroundImage: "linear-gradient(135deg, #1B3FB4 0%, #2B58E0 52%, #3D63E8 100%)" }}
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div
@@ -40,28 +41,21 @@ export function JoinCTA() {
             Join the community
           </span>
           <h2 className="h-display mt-4 text-display-xl text-white balance">
-            Stop being the only{" "}
+            Find the clinicians who{" "}
             <span
               className="bg-clip-text text-transparent"
               style={{ backgroundImage: "linear-gradient(120deg,#A8C7F9,#F2929C)" }}
             >
-              clinician founder
-            </span>{" "}
-            in the room.
+              think like you.
+            </span>
           </h2>
-          <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-white/70 pretty">
-            Tell us a bit about yourself. We'll get you onto the member roster, into the next event, and connected to the right people in your city.
-          </p>
-
           <div className="mt-10 flex justify-center">
             <ButtonLink
-              href={site.joinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={site.joinPath}
               size="lg"
               className="bg-white text-brand-ink hover:bg-white/90 shadow-lift"
             >
-              Apply to join
+              Join ASME
               <ArrowRight className="h-4 w-4" />
             </ButtonLink>
           </div>

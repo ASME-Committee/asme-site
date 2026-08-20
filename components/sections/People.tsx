@@ -6,10 +6,10 @@ import { people, type Person } from "@/lib/content";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/cn";
 
+// Patrons and ambassadors are rendered by BackedBy, alongside the endorsements,
+// so that a patron who has also given a quote appears exactly once on the page.
 const groups: { key: Person["group"]; label: string; blurb: string }[] = [
-  { key: "Team", label: "Team", blurb: "The people who run ASME day to day." },
-  { key: "Committee", label: "Committee", blurb: "Office holders and governance." },
-  { key: "Patron", label: "Patrons & ambassadors", blurb: "Senior figures and ambassadors who back ASME's mission." },
+  { key: "Team", label: "Team", blurb: "The people who run ASME." },
 ];
 
 export function People() {

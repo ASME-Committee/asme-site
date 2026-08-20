@@ -57,7 +57,7 @@ export default async function ArticlePage({ params }: Props) {
               className="inline-flex items-center gap-2 text-sm text-fg-muted transition-colors hover:text-fg"
             >
               <ArrowLeft className="h-4 w-4" />
-              All insights
+              All resources
             </Link>
 
             <div className="mx-auto mt-8 max-w-3xl">
@@ -171,7 +171,7 @@ export default async function ArticlePage({ params }: Props) {
             <Container>
               <div className="flex items-end justify-between gap-8">
                 <h2 className="h-display text-display-lg balance">
-                  More insights
+                  More resources
                 </h2>
                 <Link
                   href="/blog"

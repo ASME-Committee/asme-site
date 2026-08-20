@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Linkedin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { ButtonLink } from "@/components/ui/Button";
+import { site } from "@/lib/content";
 import { getRecentArticles, formatDate } from "@/lib/blog";
 
 export function Insights() {
@@ -13,7 +15,7 @@ export function Insights() {
       <Container>
         <Reveal className="flex items-end justify-between gap-8">
           <div className="max-w-xl">
-            <span className="eyebrow">Insights</span>
+            <span className="eyebrow">Resources</span>
             <h2 className="h-display mt-3 text-display-lg balance">
               Playbooks for clinicians who build.
             </h2>
@@ -77,6 +79,29 @@ export function Insights() {
             All articles
             <ArrowUpRight className="h-4 w-4" />
           </Link>
+        </Reveal>
+
+        <Reveal className="mt-12">
+          <div className="flex flex-col items-center gap-5 rounded-2xl border border-border bg-brand-gradient-subtle px-6 py-8 text-center sm:flex-row sm:justify-between sm:text-left">
+            <div>
+              <h3 className="font-display text-lg tracking-tight text-fg">
+                We share it on LinkedIn first.
+              </h3>
+              <p className="mt-1 max-w-lg text-sm text-fg-muted pretty">
+                Field notes, member wins, and event drops land there before anywhere else. Follow along to catch them early.
+              </p>
+            </div>
+            <ButtonLink
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="md"
+              className="shrink-0"
+            >
+              <Linkedin className="h-4 w-4" />
+              Follow us on LinkedIn
+            </ButtonLink>
+          </div>
         </Reveal>
       </Container>
     </section>

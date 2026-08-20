@@ -18,9 +18,9 @@ export function Partners() {
     >
       <Container>
         <Reveal className="text-center">
-          <span className="eyebrow">Backed by Australia's healthcare ecosystem</span>
+          <span className="eyebrow">Australia's healthcare innovation ecosystem</span>
           <p className="mt-3 text-sm text-fg-muted">
-            ASME and AUSCEP work alongside the institutions, funds, and accelerators building Australian healthcare's next decade.
+            The hospitals, universities, colleges, research institutes and industry working with us to make clinician-led innovation part of how healthcare runs.
           </p>
         </Reveal>
       </Container>

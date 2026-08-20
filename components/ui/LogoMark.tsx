@@ -11,8 +11,8 @@ export function LogoMark({ className }: { className?: string }) {
       src={logo}
       alt="Australian Society for Medical Entrepreneurship & Innovation"
       priority
-      sizes="(max-width: 768px) 140px, 180px"
-      className={cn("h-8 w-auto md:h-9", className)}
+      sizes="(max-width: 768px) 180px, 240px"
+      className={cn("h-14 w-auto md:h-[72px]", className)}
     />
   );
 }

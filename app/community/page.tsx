@@ -22,9 +22,9 @@ export default function CommunityPage() {
     <PageShell>
       <PageHeader
         eyebrow="Community"
-        title="Stop being the only clinician founder in the room."
+        title="Stop being the only clinician innovator in the room."
         lead="Membership is free. The only thing to overcome is hesitation. Join the network, get into the next event, and meet the people building healthcare's next decade."
-        cta={{ label: "Join (free)", href: site.joinUrl, external: true }}
+        cta={{ label: "Join ASME", href: site.joinPath }}
       />
 
       {/* Visual feature */}
