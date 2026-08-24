@@ -845,6 +845,9 @@ export type Person = {
   photo?: string;
   linkedin?: string;
   placeholder?: boolean;
+  /** Short profile, one string per paragraph. Only the patron feature card
+   *  renders it; the grid cards stay uniform. */
+  bio?: string[];
 };
 
 export const people: Person[] = [
@@ -859,7 +862,19 @@ export const people: Person[] = [
   { name: "Dr. Simon Kos", title: "Committee Member", group: "Team", initials: "SK", photo: "/team/simon-kos.png", linkedin: "https://www.linkedin.com/in/simonkos/" },
   { name: "Dr. Anu Ganugapati", title: "Committee Member", group: "Team", initials: "AG", photo: "/team/anu-ganugapati.jpeg", linkedin: "https://www.linkedin.com/in/dr-anu-ganugapati-🩺-3b330a248/" },
   // Patrons
-  { name: "Dr. Sam Hupert", title: "Co-founder and CEO, Pro Medicus", group: "Patron", initials: "SH", photo: "/team/sam-hupert.jpeg", linkedin: "https://www.linkedin.com/in/sam-hupert-53663626/" },
+  {
+    name: "Dr. Sam Hupert",
+    title: "Co-founder and CEO, Pro Medicus",
+    group: "Patron",
+    initials: "SH",
+    photo: "/team/sam-hupert.jpeg",
+    linkedin: "https://www.linkedin.com/in/sam-hupert-53663626/",
+    // Card-length on purpose. The longer three-paragraph profile doubled the
+    // card's height and made it dominate the eight cards below it.
+    bio: [
+      "Dr Sam Hupert is one of Australia's most accomplished medical entrepreneurs. A medical graduate and former GP, he co-founded Pro Medicus in 1983, building it into a globally leading medical imaging technology company. His journey from clinician to entrepreneur exemplifies ASME's mission to empower clinicians to innovate, build and improve healthcare at scale.",
+    ],
+  },
   // Ambassadors
   { name: "Prof. Sharon Lewin", title: "Director, Doherty Institute", group: "Ambassador", initials: "SL" },
   { name: "Dr. Katharine Giles", title: "CEO, OncoRes Medical", group: "Ambassador", initials: "KG", photo: "/team/katharine-giles.jpg", linkedin: "https://www.linkedin.com/in/katharine-giles-64999a8/" },
