@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
+import { JoinCTA } from "@/components/sections/JoinCTA";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -151,6 +152,7 @@ export default function PartnersPage() {
           </Reveal>
         </Container>
       </section>
+      <JoinCTA />
     </PageShell>
   );
 }

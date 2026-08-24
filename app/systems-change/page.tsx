@@ -14,7 +14,7 @@ import { advocacyPillars, jointStatement, site } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Driving Change",
   description:
-    "ASME works to make innovation, entrepreneurship and enterprise a recognised part of medicine, built in at every stage: from medical school, through hospital training, to the colleges. Backed by a Joint Statement signed by leading Australian medical school deans.",
+    "ASME works to change the institutions that decide whether innovation, entrepreneurship and enterprise become a normal part of a clinical career: Australia's universities, training hospitals and colleges.",
 };
 
 export default function SystemsChangePage() {
@@ -28,29 +28,18 @@ export default function SystemsChangePage() {
       <PageHeader
         eyebrow="Driving Change"
         title="Changing the system from within."
-        lead="We enable Australia's clinician-innovation ecosystem in two ways: by inspiring clinicians to build, and by changing the system so they can. This is the second: the structural work to make innovation and entrepreneurship a recognised part of medicine."
+        lead="Inspiring individual clinicians is half of what we do. The other half is here: changing the institutions that decide whether innovation, entrepreneurship and enterprise become a normal part of a clinical career. The universities that train clinicians, the hospitals they train in, and the colleges that certify them."
         cta={{ label: "Join ASME", href: site.joinPath }}
-        secondaryCta={{
-          label: "Read the joint statement",
-          href: asset(jointStatement.statementHref),
-          external: true,
-          variant: "secondary",
-        }}
       />
 
-      {/* Three-tier pipeline */}
+      {/* The three institutions */}
       <section className="section relative">
         <Container>
           <Reveal className="max-w-2xl">
-            <span className="eyebrow">Built in at every stage</span>
+            <span className="eyebrow">Where we work</span>
             <h2 className="h-display mt-3 text-display-lg balance">
-              The medical pipeline, end to end.
+              Three institutions decide whether this becomes mainstream.
             </h2>
-            <p className="mt-5 text-lg leading-relaxed text-fg-muted pretty">
-              The deepest change isn&rsquo;t one clinician at a time. It&rsquo;s making innovation
-              and entrepreneurship a recognised part of medicine itself, built in at every stage:
-              from medical school, through hospital training, to the colleges.
-            </p>
           </Reveal>
 
           <div className="mt-12 grid gap-4 md:grid-cols-3">
@@ -65,7 +54,16 @@ export default function SystemsChangePage() {
                   {p.proof && (
                     <p className="mt-auto flex items-start gap-2 pt-6 text-sm font-medium text-fg">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" />
-                      {p.proof}
+                      {p.proofHref ? (
+                        <a
+                          href={p.proofHref}
+                          className="underline decoration-border underline-offset-4 transition-colors hover:text-brand-blue hover:decoration-brand-blue"
+                        >
+                          {p.proof}
+                        </a>
+                      ) : (
+                        p.proof
+                      )}
                     </p>
                   )}
                 </article>
@@ -76,7 +74,7 @@ export default function SystemsChangePage() {
       </section>
 
       {/* Joint Statement */}
-      <section className="section relative bg-surface-subtle">
+      <section id="joint-statement" className="section relative scroll-mt-24 bg-surface-subtle">
         <Container>
           <Reveal>
             <div className="rounded-3xl border border-border bg-brand-gradient-subtle p-8 md:p-12">

@@ -21,10 +21,11 @@ export function SystemsChange() {
             Changing the system from within.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-fg-muted pretty">
-            Beyond inspiring individual clinicians, we work to make innovation and entrepreneurship a
-            recognised part of medicine itself, at every stage: medical school, hospital training, and
-            the colleges. {jointStatement.signatories.length} medical-school deans have already signed
-            our joint statement.
+            Inspiring individual clinicians is half our work. The other half is changing the
+            institutions that decide whether this becomes mainstream: the universities that train
+            clinicians, the hospitals they train in, and the colleges that certify them.{" "}
+            {jointStatement.signatories.length} medical schools have signed our joint statement, with
+            more in progress.
           </p>
           <Link
             href="/systems-change"

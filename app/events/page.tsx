@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, Linkedin } from "lucide-react";
+import { Mail } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Container } from "@/components/ui/Container";
@@ -32,7 +32,7 @@ export default function EventsPage() {
       />
 
       {/* Upcoming + recent (reuses the homepage Events section) */}
-      <Events />
+      <Events showFollowPrompt />
 
       {/* Submit an event / follow for drops */}
       <section className="section relative">
@@ -58,15 +58,6 @@ export default function EventsPage() {
                 <Mail className="h-4 w-4" />
                 Submit an event
               </ButtonLink>
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-fg transition-colors hover:text-brand-blue"
-              >
-                <Linkedin className="h-4 w-4" />
-                Follow for event drops
-              </a>
             </div>
           </Reveal>
         </Container>

@@ -1,4 +1,4 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Linkedin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
@@ -10,7 +10,12 @@ const bullets = [
   "Under a minute to apply.",
 ];
 
-export function JoinCTA() {
+/**
+ * `showLinkedIn` offers the low-commitment alternative to somebody who has just
+ * decided not to join: follow now, join later. Pages that already carry the
+ * full LinkedInFollow banner pass false, so the ask is not made twice.
+ */
+export function JoinCTA({ showLinkedIn = true }: { showLinkedIn?: boolean }) {
   return (
     <section
       id="join"
@@ -68,6 +73,22 @@ export function JoinCTA() {
               </li>
             ))}
           </ul>
+
+          {showLinkedIn && (
+            <p className="mt-8 text-sm text-white/70 pretty">
+              Or just start by following us on{" "}
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-medium text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
+              >
+                <Linkedin className="h-4 w-4" />
+                LinkedIn
+              </a>
+              .
+            </p>
+          )}
         </Reveal>
       </Container>
     </section>

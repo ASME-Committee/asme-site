@@ -12,3 +12,6 @@ next-env.d.ts
 
 # build artifact
 tsconfig.tsbuildinfo
+
+# local editor/dev config (machine-specific paths)
+.claude/

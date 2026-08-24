@@ -10,7 +10,6 @@ import { formatDate } from "@/components/sections/LatestBand";
 import { announcementsByDate } from "@/lib/content";
 import { JoinCTA } from "@/components/sections/JoinCTA";
 import { VideoEmbed } from "@/components/ui/VideoEmbed";
-import { NewsletterSignup } from "@/components/layout/NewsletterSignup";
 import { videos, webinars } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -136,25 +135,22 @@ export default function InsightsPage() {
         </Container>
       </section>
 
-      {/* Recent articles */}
-      <Insights />
-
-      {/* Newsletters */}
+      {/* Newsletters — sent to every member, so no signup form here */}
       <section id="newsletters" className="section relative bg-surface-subtle">
         <Container>
           <Reveal className="max-w-2xl">
             <span className="eyebrow">Newsletters</span>
             <h2 className="h-display mt-3 text-display-lg balance">Straight to your inbox.</h2>
             <p className="mt-4 text-base leading-relaxed text-fg-muted pretty">
-              Field notes, opportunities, and founder stories. A browsable archive of past issues is
-              coming soon.
+              Field notes, opportunities, and founder stories, sent to every ASME member. A browsable
+              archive of past issues is coming soon.
             </p>
-          </Reveal>
-          <Reveal className="mt-10 max-w-xl">
-            <NewsletterSignup />
           </Reveal>
         </Container>
       </section>
+
+      {/* Recent articles */}
+      <Insights />
 
       {/* Clinician-innovator interviews — coming soon */}
       <section id="interviews" className="section relative">

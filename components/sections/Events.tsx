@@ -15,7 +15,9 @@ function HostBadge({ host }: { host: (typeof events)[number]["host"] }) {
   );
 }
 
-export function Events() {
+/** `showFollowPrompt` makes the "events land on LinkedIn first" argument, which
+ *  belongs on the Events page itself rather than the home-page teaser. */
+export function Events({ showFollowPrompt = false }: { showFollowPrompt?: boolean }) {
   const upcoming = events
     .filter((e) => e.upcoming)
     .sort((a, b) => a.start.localeCompare(b.start));
@@ -86,6 +88,25 @@ export function Events() {
               <p className="max-w-xl text-fg-muted pretty">
                 Nothing on the calendar this minute. The ecosystem never really
                 stops, though, and we post new events on LinkedIn first.
+              </p>
+              <a
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-fg transition-colors hover:text-brand-blue"
+              >
+                <Linkedin className="h-4 w-4" />
+                Follow for event drops
+              </a>
+            </div>
+          </Reveal>
+        )}
+
+        {showFollowPrompt && upcoming.length > 0 && (
+          <Reveal className="mt-10">
+            <div className="flex flex-col items-start gap-3 rounded-2xl border border-border bg-brand-gradient-subtle px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-fg-muted pretty">
+                New events go out on LinkedIn before they reach this calendar.
               </p>
               <a
                 href={site.linkedin}

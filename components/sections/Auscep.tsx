@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -5,6 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { auscep } from "@/lib/content";
+import { asset } from "@/lib/asset";
 
 export function Auscep() {
   return (
@@ -16,11 +18,15 @@ export function Auscep() {
               <span className="eyebrow">{auscep.eyebrow}</span>
               {auscep.closed && <span className="chip">Program complete</span>}
             </div>
-            <h2 className="h-display mt-3 text-display-lg balance">
-              {auscep.title}
-              <span className="block text-fg-muted text-2xl md:text-3xl mt-3 font-normal tracking-tight">
-                {auscep.subtitle}
-              </span>
+            <h2 className="mt-5">
+              <Image
+                src={asset(auscep.logo)}
+                alt={`${auscep.title}: ${auscep.subtitle.replace(/\.$/, "")}`}
+                width={338}
+                height={103}
+                className="h-auto w-full max-w-[300px]"
+                priority={false}
+              />
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-fg-muted pretty">
               {auscep.description}

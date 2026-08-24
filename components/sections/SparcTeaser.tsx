@@ -10,8 +10,8 @@ import { sparc } from "@/lib/content";
  *  detail lives on /programs#sparc; the home page only has to make the case
  *  that something new is coming. */
 const facts = [
-  { value: "10", label: "Week program" },
-  { value: "8", label: "Education sessions" },
+  { value: "3", label: "Month program" },
+  { value: "8", label: "Workshops" },
   { value: "20", label: "Clinicians per cohort" },
 ];
 
@@ -34,8 +34,8 @@ export function SparcTeaser() {
             <Image
               src={asset("/sparc-logo.png")}
               alt="SPARC"
-              width={371}
-              height={160}
+              width={329}
+              height={96}
               className="mt-5 h-14 w-auto md:h-16"
             />
 

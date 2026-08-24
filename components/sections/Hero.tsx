@@ -24,8 +24,8 @@ export function Hero() {
           {/* Headline is intentionally static. The drifting gradient mesh and
               counter-up metrics carry the motion in this section. */}
           <h1 className="h-display text-display-2xl balance">
-            <span className="text-fg">A home for</span>{" "}
-            <span className="text-gradient">clinician innovators.</span>
+            <span className="text-fg">{hero.headlineLead}</span>{" "}
+            <span className="text-gradient">{hero.headlineAccent}</span>
           </h1>
 
           <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-fg-muted md:text-xl pretty">

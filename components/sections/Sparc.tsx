@@ -45,8 +45,8 @@ export function Sparc() {
             <Image
               src={asset("/sparc-logo.png")}
               alt="SPARC"
-              width={371}
-              height={160}
+              width={329}
+              height={96}
               className="h-14 w-auto md:h-16"
             />
           </div>
@@ -108,9 +108,6 @@ export function Sparc() {
               >
                 Enquire about SPARC
                 <ArrowRight className="h-4 w-4" />
-              </ButtonLink>
-              <ButtonLink href={site.joinPath} variant="secondary" size="md">
-                Join ASME for free
               </ButtonLink>
             </div>
           </Reveal>

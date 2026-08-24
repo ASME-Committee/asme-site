@@ -34,26 +34,35 @@ export const nav: NavItem[] = [
   { label: "Programs", href: "/programs" },
   { label: "Events", href: "/events" },
   { label: "Resources", href: "/insights" },
-  { label: "Community", href: "/community" },
   { label: "Partners", href: "/partners" },
+  { label: "Community", href: "/community" },
 ];
 
 export const hero = {
   eyebrow: "For clinicians who build",
-  headline: "A home for clinician innovators.",
-  sub: "ASME isn't just helping clinicians innovate. It's making innovation, entrepreneurship and enterprise a natural part of a clinician's role.",
+  // Addresses the reader rather than describing ASME: "like you" is what keeps
+  // a clinician from filing herself outside the category. "A home for clinician
+  // innovators" survives as the tagline in the nav and page title.
+  // Rendered as two spans: `headlineAccent` carries the brand gradient. Kept in
+  // content so editing the headline here actually changes the page.
+  headlineLead: "The future of healthcare will be shaped by",
+  headlineAccent: "clinicians like you.",
+  sub: "ASME is where clinicians turn frontline insight into real change. We help you build it, and we work on the institutions so that more clinicians can.",
   primaryCta: {
     label: "Join ASME",
     href: "/join",
   },
   secondaryCta: { label: "Explore AUSCEP", href: "#auscep" },
-  // Only "2,000+ Clinicians" is a verified ASME-wide figure. The other two are
-  // verified AUSCEP Impact Report numbers, labelled as such so they aren't read
-  // as ASME-wide. Swap in genuine ASME-wide "raised"/"lives" figures when available.
+  // All three describe ASME today, not a completed program. The AUSCEP figures
+  // that used to sit here belong to a finished cohort and now live in the AUSCEP
+  // strip further down the page.
+  //   6  = jointStatement.signatories.length
+  //   27 = every org across partnerGroups (5 industry + 4 institutional + 18
+  //        ecosystem collaborators). Recount both if those lists change.
   metrics: [
     { value: "2,000+", label: "Clinicians" },
-    { value: "$32M", label: "Grant funding (AUSCEP)" },
-    { value: "46K", label: "Lives impacted (AUSCEP)" },
+    { value: "6", label: "Medical schools signed" },
+    { value: "27", label: "Partners & collaborators" },
   ],
 } as const;
 
@@ -66,20 +75,21 @@ export const manifesto = {
   ],
   body: [
     "We are a not-for-profit home for doctors, medical students & other clinicians interested in using their training and experience to make an impact at scale on healthcare through entrepreneurship and innovation.",
-    "Whether you are a current or aspiring business founder, intrapreneur, innovative clinician, management consultant, working in private equity & VC, media, politics and more, ASME is the society for you.",
+    "You do not need a company, a title, or a fully formed plan. If you have seen something in healthcare that should work better and want to be part of changing it, this is your society.",
+    "Every clinical discipline. Every career stage.",
   ],
 } as const;
 
 /**
  * The single documentary photograph on the home page, sitting directly under
  * the manifesto. The manifesto claims a room full of clinicians; this is the
- * room. Caption stays descriptive rather than naming a program or a venue,
- * because neither is verified. Tighten it once provenance is confirmed.
+ * room. The event and date are legible on the screens in the shot, so the
+ * caption names them.
  */
 export const roomBand = {
-  src: "/photos/clinicians-workshop.jpg",
-  alt: "Clinicians seated around a long boardroom table at an ASME session, laptops and notes in front of them, listening to a presenter standing at the far end of the room.",
-  caption: "Clinicians at an ASME session.",
+  src: "/photos/auscep-medtech-showcase.jpg",
+  alt: "A full room of clinicians seated at round tables at the AUSCEP Medtech Showcase, facing a speaker at a lectern between two large presentation screens.",
+  caption: "The AUSCEP Medtech Showcase, October 2025.",
 } as const;
 
 /**
@@ -122,13 +132,15 @@ export const sparc = {
     "Launching in Melbourne's Parkville precinct with Peter MacCallum Cancer Centre and Royal Melbourne Hospital.",
   details: [
     {
-      title: "10 week program",
+      title: "3 month program",
       body: "A focused program designed to fit around clinical commitments.",
       glyph: "clock",
     },
     {
-      title: "Eight education sessions",
-      body: "Virtual and in-person workshops covering the full innovation journey, from problem definition to implementation.",
+      title: "8 workshops",
+      // Deliberately precise: facilitators are healthcare-experienced, and
+      // clinician innovators join most sessions rather than teaching them.
+      body: "Virtual and in person, covering the full innovation journey from problem definition to implementation. Facilitators come from healthcare, and clinician innovators who have built solutions join most sessions.",
       glyph: "book",
     },
     {
@@ -190,6 +202,14 @@ export type Announcement = {
 };
 
 export const announcements: Announcement[] = [
+  {
+    date: "2026-07-27",
+    kind: "Partnership",
+    title: "RACMA joins ASME as an institutional partner",
+    blurb:
+      "The Royal Australasian College of Medical Administrators joins ASME, extending the partner network to the medical colleges.",
+    href: "/partners",
+  },
   // Bionics Institute leads the feed. Both items still carry the same
   // placeholder date, and Array.prototype.sort is stable, so source order is
   // what puts this first today. Once the real dates land, date order takes
@@ -203,7 +223,7 @@ export const announcements: Announcement[] = [
     href: "/partners",
   },
   {
-    date: "2026-08-20", // TODO: real date
+    date: "2026-09-02",
     kind: "Program",
     title: "SPARC comes to Melbourne's Parkville precinct",
     blurb:
@@ -217,30 +237,37 @@ export const announcementsByDate = [...announcements].sort((a, b) =>
   b.date.localeCompare(a.date),
 );
 
+/** The routing block on the home page: four things ASME does, each linking to
+ *  the page that covers it. Mirrors the nav rather than inventing categories,
+ *  so a visitor can map what they read here onto where they can go. */
 export const whatWeDo = [
   {
     title: "Network",
     blurb:
-      "A peer group of clinician founders, operators, investors, and advisors. Warm intros, not cold outreach.",
+      "Curious clinicians who see a problem and want to fix it. Some build companies, some change things from where they already work, and some put their clinical training to use in an entirely new way.",
     glyph: "network",
+    href: "/community",
   },
   {
     title: "Programs",
     blurb:
-      "SPARC brings world-class innovation training inside your hospital. AUSCEP took four cohorts from idea to venture.",
+      "SPARC brings innovation training inside your hospital, built around clinical work rather than competing with it. AUSCEP took four cohorts from idea to venture.",
     glyph: "compass",
+    href: "/programs",
   },
   {
     title: "Events",
     blurb:
-      "High-signal dinners, founder roundtables, and clinical-investor matchings. Invite-only by default.",
+      "Dinners, roundtables and pitch nights, plus the ecosystem events we rate. Deliberately few, so the ones on the calendar earn their place.",
     glyph: "spark",
+    href: "/events",
   },
   {
-    title: "Career pathways",
+    title: "Driving Change",
     blurb:
-      "A real map for what comes after the registrar years. Founder, VC, operator, advisor, board.",
+      "Working on the universities, training hospitals and colleges that decide whether innovation becomes a normal part of a clinical career.",
     glyph: "path",
+    href: "/systems-change",
   },
 ] as const;
 
@@ -342,6 +369,10 @@ export const auscep = {
   eyebrow: "Delivered 2023 to 2026",
   title: "AUSCEP",
   subtitle: "The Australian Clinical Entrepreneur Program.",
+  /** Program mark. Renders in place of `title`/`subtitle`, which it already
+   *  spells out, so the heading carries brand rather than repeating itself.
+   *  `subtitle` is kept as the image's alt text. */
+  logo: "/auscep-logo.png",
   closed: true,
   description:
     "ASME's flagship clinical entrepreneur program, delivered with MTPConnect across four cohorts from 2023 to 2026. Over 12 months it took clinicians from idea to venture through workshops, mentorship, and a showcase to investors and partners. AUSCEP is now complete. Its alumni and their companies fill the startup directory, and its results are the foundation everything ASME does next is built on.",
@@ -367,9 +398,9 @@ export const auscep = {
   // pilot, Cohorts 1 & 2). Numbers taken directly from the report; update when a
   // newer report is published.
   stats: [
-    { value: "150+", label: "Clinicians trained, 2023 to 2026" },
-    { value: "$32M", label: "Grant funding secured" },
-    { value: "46K", label: "Patient lives impacted" },
+    { value: "157", label: "Clinicians participated to date" },
+    { value: "$40M", label: "Funding secured" },
+    { value: "152,000", label: "Patient lives impacted" },
     { value: "138", label: "New partnerships formed" },
   ],
   report: {
@@ -568,7 +599,9 @@ export const events: Eventish[] = [
     title: "AI in Healthcare",
     type: "Workshop",
     host: "ASME",
-    date: "October 2026",
+    // Month not settled (Oct or Nov). `start` is a sort key only; `date` is
+    // what renders, so keep it vague until the date is locked in.
+    date: "Late 2026",
     start: "2026-10-01",
     blurb:
       "An ASME workshop on AI in healthcare, run for members of RACMA (the Royal Australasian College of Medical Administrators). Exact date to be confirmed.",
@@ -705,14 +738,13 @@ export type Endorsement = {
 export const endorsements: Endorsement[] = [
   {
     quote:
-      "I wanted to use my medical experience to make an impact on healthcare at scale.",
+      "The greatest impact I've had on patients didn't come from the clinic, it came from building. ASME helps more clinicians find that path.",
     name: "Dr. Sam Hupert",
     role: "Co-founder and CEO, Pro Medicus",
-    badge: "ASME ambassador",
   },
   {
     quote:
-      "As someone that has chosen a career in health entrepreneurship over clinical medicine, I am excited to launch ASME as a much needed service to help clinicians understand the full breadth of career options in front of them.",
+      "As someone that has chosen a career in health entrepreneurship over clinical medicine, I see ASME as much needed to help clinicians understand the full breadth of career options in front of them.",
     name: "Dr. Mike Caristo",
     role: "Co-founder, Genesis Capital",
   },
@@ -733,14 +765,24 @@ export const endorsements: Endorsement[] = [
       "ASME is a key piece of the jigsaw, engaging coalface clinicians in the innovations that will drive tomorrow.",
     name: "Professor Fiona Wood AM",
     role: "Director, Burns WA. Inventor of Spray on Skin",
-    badge: "ASME patron",
+  },
+  {
+    quote:
+      "When clinicians and researchers come together, great research can be translated into innovation that transforms patient care.",
+    name: "Professor Sharon Lewin",
+    role: "Director, Doherty Institute",
+  },
+  {
+    quote:
+      "The journey from great science to better healthcare requires more than discovery. It requires entrepreneurship, investment, and the courage to build. ASME can help clinicians on this journey.",
+    name: "Dr. Katharine Giles",
+    role: "CEO, OncoRes Medical",
   },
   {
     quote:
       "It is exciting to imagine a future where the pathway to medical entrepreneurship is supported by the work of ASME.",
     name: "Professor Jane Gunn",
     role: "Former Dean, Faculty of Medicine, Dentistry and Health Sciences, University of Melbourne",
-    badge: "Founding member",
   },
   {
     quote:
@@ -760,28 +802,27 @@ export const endorsements: Endorsement[] = [
 /** The "why join" set surfaced on Home and Community. Free membership. */
 export const memberBenefits = [
   {
-    title: "A clinician network",
-    body: "A peer group of clinician founders, operators, investors, and advisors. Warm intros, not cold outreach.",
+    title: "A network of like-minded clinicians",
+    // "Like-minded" is about disposition, not job title: the shared trait is
+    // curiosity, and the roles it leads to are deliberately left open.
+    body: "Curious people who see a problem and want to fix it. Some build companies, some change things from inside, some use their training in new ways.",
     glyph: "network",
   },
   {
-    title: "Programs like AUSCEP",
-    body: "Application-only programs that take you from idea to first cheque to scaled company.",
+    title: "Programs built around clinical life",
+    // Names SPARC as the live program and AUSCEP as track record: AUSCEP is
+    // complete, so it should not read as something you can still join.
+    body: "Practical training with mentors who have done it themselves, designed to fit around your roster rather than compete with it. SPARC runs inside hospitals; AUSCEP delivered four cohorts.",
     glyph: "compass",
   },
   {
-    title: "Events and high-signal rooms",
-    body: "Founder dinners, roundtables, pitch nights, and clinical-investor matchings across the country.",
+    title: "Events worth your time",
+    body: "Dinners, roundtables and pitch nights, plus the ecosystem events we rate. Deliberately few, so the ones on the calendar earn their place.",
     glyph: "spark",
   },
   {
-    title: "CPD and AHPRA",
-    body: "Participation can contribute to continuing professional development and help you maintain registration.",
-    glyph: "shield",
-  },
-  {
     title: "The members newsletter",
-    body: "Field notes, opportunities, and founder stories, sent to your inbox. Yours the moment you join.",
+    body: "News, opportunities, and founder stories, sent to your inbox. Yours the moment you join.",
     glyph: "mail",
   },
 ] as const;
@@ -798,7 +839,7 @@ export const personas = [
 export type Person = {
   name: string;
   title: string;
-  group: "Team" | "Patron";
+  group: "Team" | "Patron" | "Ambassador";
   initials: string;
   /** Path under public/ (rendered via asset()); falls back to initials if unset. */
   photo?: string;
@@ -817,39 +858,51 @@ export const people: Person[] = [
   { name: "Dr. Lior Rauchberger", title: "Treasurer", group: "Team", initials: "LR", photo: "/team/lior-rauchberger.png", linkedin: "https://www.linkedin.com/in/lior-rauchberger-2401b64/" },
   { name: "Dr. Simon Kos", title: "Committee Member", group: "Team", initials: "SK", photo: "/team/simon-kos.png", linkedin: "https://www.linkedin.com/in/simonkos/" },
   { name: "Dr. Anu Ganugapati", title: "Committee Member", group: "Team", initials: "AG", photo: "/team/anu-ganugapati.jpeg", linkedin: "https://www.linkedin.com/in/dr-anu-ganugapati-🩺-3b330a248/" },
-  // Patrons & ambassadors
-  // Sam Hupert: awaiting a different preferred photo (initials for now).
-  { name: "Dr. Sam Hupert", title: "Co-founder and CEO, Pro Medicus", group: "Patron", initials: "SH", linkedin: "https://www.linkedin.com/in/sam-hupert-53663626/" },
-  { name: "Dr. Katharine Giles", title: "Ambassador", group: "Patron", initials: "KG", photo: "/team/katharine-giles.jpg", linkedin: "https://www.linkedin.com/in/katharine-giles-64999a8/" },
+  // Patrons
+  { name: "Dr. Sam Hupert", title: "Co-founder and CEO, Pro Medicus", group: "Patron", initials: "SH", photo: "/team/sam-hupert.jpeg", linkedin: "https://www.linkedin.com/in/sam-hupert-53663626/" },
+  // Ambassadors
+  { name: "Prof. Sharon Lewin", title: "Director, Doherty Institute", group: "Ambassador", initials: "SL" },
+  { name: "Dr. Katharine Giles", title: "CEO, OncoRes Medical", group: "Ambassador", initials: "KG", photo: "/team/katharine-giles.jpg", linkedin: "https://www.linkedin.com/in/katharine-giles-64999a8/" },
 ];
 
-/** ASME's systems-change advocacy: embedding innovation, entrepreneurship and
- *  enterprise across the medical pipeline — from medical school, through
- *  hospital training, to the colleges. Surfaced on the About page. */
+/** ASME's systems-change advocacy, organised by the institutions that decide
+ *  whether clinician innovation becomes mainstream: the universities, the training
+ *  hospitals, and the colleges. Surfaced on the Driving Change page.
+ *  `stage` names the institution, `proof` carries the verified status. */
 export type AdvocacyPillar = {
   stage: string;
   title: string;
   body: string;
   proof?: string;
+  /** Anchor the proof line to supporting detail further down the page. */
+  proofHref?: string;
 };
 
 export const advocacyPillars: AdvocacyPillar[] = [
   {
-    stage: "Medical school",
-    title: "Innovation in the curriculum",
-    body: "We work with Australia's medical schools to make innovation, entrepreneurship and enterprise a recognised part of how doctors are trained — an extension of clinical practice, not something separate from it.",
-    proof: "Backed by a Joint Statement signed by six leading Australian medical schools.",
+    stage: "Universities",
+    title: "Named as a career, built into training",
+    body: "We work with Australia's medical schools to have innovation, entrepreneurship and enterprise recognised as valid career paths for graduates, and built into what students are actually taught.",
+    proof: "Six medical schools have signed the Joint Statement, with more in progress.",
+    proofHref: "#joint-statement",
   },
   {
-    stage: "Hospital training",
-    title: "SPARC inside the hospital",
-    body: "SPARC brings hands-on innovation and entrepreneurship training into hospital training itself, so clinicians can build while they train.",
-    proof: "Taken up by Melbourne's Parkville Precinct, led by Royal Melbourne Hospital and Peter MacCallum Cancer Centre.",
+    stage: "Training hospitals",
+    title: "Clinicians solving the problems they see",
+    // Deliberately not "entrepreneurship": the hospital ask is that clinicians
+    // are backed to fix what they encounter, not that they start companies.
+    body: "We encourage hospitals to back their clinicians to turn the problems they see every day into solutions. That happens through the SPARC Clinician Innovation Program and driving a new culture of innovation.",
+    proof: "Coming to Melbourne's Parkville Precinct with Royal Melbourne Hospital and Peter MacCallum Cancer Centre.",
+    proofHref: "/programs#sparc",
   },
   {
-    stage: "The colleges",
-    title: "A CPD home for innovators",
-    body: "We advocate for a CPD Home so that innovation and entrepreneurship activities count toward AHPRA accreditation and ongoing registration.",
+    stage: "Colleges",
+    title: "Innovation education, accredited for CPD",
+    // The ask is accreditation of the education and programs, not of a
+    // clinician's innovation work itself.
+    body: "We encourage the colleges, and similar clinician organisations, to support innovation among their members, and to accredit innovation-related education and programs toward CPD.",
+    proof: "RACMA joined as an institutional partner, with an AI in Healthcare workshop for members later in 2026.",
+    proofHref: "/partners",
   },
 ];
 
@@ -863,7 +916,7 @@ export const jointStatement = {
   eyebrow: "Joint Statement",
   title: "Australia's medical school leaders are backing clinician innovation.",
   intro:
-    "Initiated and coordinated by ASME, the Joint Statement on Supporting Medical Innovation, Entrepreneurship and Enterprise for Australian Medical School Graduates commits its signatories to recognising these as valid career pathways for graduates — and to building awareness, exposure and education of them into medical training.",
+    "Initiated and coordinated by ASME, the Joint Statement on Supporting Medical Innovation, Entrepreneurship and Enterprise for Australian Medical School Graduates commits its signatories to recognising these as valid career pathways for graduates, and to building awareness, exposure and education of them into medical training.",
   commitments: [
     "Recognising medical innovation, entrepreneurship and enterprise as valid career pathways for graduates.",
     "Exploring opportunities to incorporate awareness, exposure and education of these areas during training.",
@@ -878,8 +931,8 @@ export const jointStatement = {
     { dean: "Professor Jane Gunn", role: "Dean, Faculty of Medicine, Dentistry & Health Sciences", institution: "The University of Melbourne", logo: "/partners/uni-melbourne.png" },
     { dean: "Professor John Prins", role: "Dean, Faculty of Medicine and Health", institution: "The University of Sydney", logo: "/partners/uni-sydney.svg" },
     { dean: "Professor Cheryl Jones", role: "Dean of Medicine and Health", institution: "University of New South Wales", logo: "/partners/unsw.png" },
-    { dean: "Professor Ross Coppel", role: "Deputy Dean of Innovation and Strategy, Faculty of Medicine, Nursing & Health Sciences", institution: "Monash University", logo: "/partners/monash.svg" },
-    { dean: "Professor Paul Fitzgerald", role: "Director, School of Medicine and Psychology", institution: "Australian National University", logo: "/partners/anu.svg" },
+    { dean: "Professor Ross Coppel", role: "Deputy Dean of Innovation and Strategy, Faculty of Medicine, Nursing & Health Sciences", institution: "Monash University", logo: "/partners/monash.png" },
+    { dean: "Professor Paul Fitzgerald", role: "Director, School of Medicine and Psychology", institution: "Australian National University", logo: "/partners/anu.png" },
     { dean: "Professor Riitta Partanen", role: "Dean of Medical School", institution: "The University of Queensland", logo: "/partners/uq.svg" },
   ],
   footnote: "With further medical schools in the process of signing.",
@@ -899,7 +952,7 @@ export const programsList: ProgramItem[] = [
   {
     name: "SPARC",
     tagline: "Clinician Innovation Program",
-    body: "A 10-week, clinician-focused program born from the ARC Global Innovation Centre and delivered worldwide, now brought to Australia by ASME. Eight education sessions, mentorship, and a focus tailored to your health service. Launching with Peter MacCallum Cancer Centre and Royal Melbourne Hospital.",
+    body: "A 3-month, clinician-focused program born from the ARC Global Innovation Centre and delivered worldwide, now brought to Australia by ASME. Eight workshops, mentorship, and a focus tailored to your health service. Launching with Peter MacCallum Cancer Centre and Royal Melbourne Hospital.",
     status: "Coming soon",
     href: "#sparc",
   },
@@ -973,7 +1026,7 @@ export const webinars: Webinar[] = [
 export type Video = { title: string; youtubeId: string; start?: number; blurb: string };
 export const videos: Video[] = [
   {
-    title: "On why healthcare needs clinician entrepreneurs",
+    title: "More than one way to be a doctor",
     youtubeId: "BpSRQdUilKE",
     // TODO: set `start` to the second the speech proper begins, to skip the personal intro.
     start: 0,

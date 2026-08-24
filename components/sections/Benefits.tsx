@@ -29,7 +29,7 @@ export function Benefits({ id = "benefits", heading = "Why join", subtle = false
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {memberBenefits.map((b, i) => (
             <Reveal key={b.title} delay={i * 0.05}>
               <SpotlightCard>

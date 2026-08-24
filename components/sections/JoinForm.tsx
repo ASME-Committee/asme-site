@@ -32,15 +32,8 @@ const BASED = [
   "Other",
 ];
 
-const GENDER = ["Female", "Male", "Non-Binary", "Gender not listed here"];
+const GENDER = ["Woman", "Man", "Non-binary", "Prefer not to say"];
 
-const FIRST_NATIONS = [
-  "Yes, Aboriginal",
-  "Yes, Torres Strait Islander",
-  "Yes, Aboriginal and Torres Strait Islander",
-  "Prefer not to say",
-  "No",
-];
 
 const AGE = ["17-25", "26-35", "36-45", "46-55", "56-65", "65+"];
 
@@ -64,51 +57,59 @@ const CLINICAL_PROFESSION = [
   "Psychology",
 ];
 
-// NOTE: first 20 options captured directly from the Airtable form (up to
-// "Nephrology"); the remainder are the standard RACP physician-specialty set —
-// verify against the source form and adjust as needed.
+// Supplied by ASME. Surgical specialities are folded in here, so there is no
+// separate surgical question.
 const MEDICAL_SPECIALITY = [
   "Not applicable",
-  "Adolescent and Young Adult Medicine",
+  "Anaesthesiology",
   "Cardiology",
-  "Clinical Genetics",
-  "Clinical Haematology",
-  "Clinical Immunology & Allergy",
-  "Clinical Pharmacology",
-  "Community Child Health",
   "Dermatology",
+  "Emergency Medicine",
   "Endocrinology",
-  "Endocrinology & Chemical Pathology",
-  "Gastroenterology",
-  "General & Acute Care Medicine",
-  "General Paediatrics",
-  "Geriatric Medicine",
+  "ENT",
+  "Epidemiology",
+  "Gastroenterology & Hepatology",
+  "General Physician",
+  "Geriatrics",
+  "GP",
+  "Gynecology",
   "Haematology",
+  "Health Administration",
+  "Health Informatics",
+  "Immunology",
   "Infectious Diseases",
-  "Medical Oncology",
-  "Neonatal/Perinatal Medicine",
-  "Nephrology",
+  "Intensive Care",
+  "International Medical Graduate",
+  "Locum",
+  "Medical Education",
+  "Nephrologist",
   "Neurology",
-  "Nuclear Medicine",
-  "Palliative Medicine",
+  "Obstetrics",
+  "Oncology",
+  "Ophthalmology",
+  "Orthopaedics",
+  "Paediatrics",
+  "Pain Medicine",
+  "Palliative Care",
+  "Pathology",
+  "Pharmacology",
+  "Plastics & Reconstruction",
+  "Psychiatry",
+  "Public Health",
+  "Radiation Oncology",
+  "Radiology",
   "Rehabilitation Medicine",
-  "Respiratory & Sleep Medicine",
+  "Renal",
+  "Respiratory Physician",
   "Rheumatology",
-  "Sexual Health Medicine",
+  "Rural Generalist (ACCRM GP)",
+  "Sexual Health",
+  "Sports Medicine",
+  "Student",
+  "Surgery",
+  "Urology",
 ];
 
-const SURGICAL_SPECIALITY = [
-  "Not applicable",
-  "Cardiothoracic Surgery",
-  "General Surgery",
-  "Neurosurgery",
-  "Orthopaedic Surgery",
-  "Otolaryngology Head and Neck Surgery",
-  "Paediatric Surgery",
-  "Plastic and Reconstructive Surgery",
-  "Urology",
-  "Vascular Surgery",
-];
 
 const CURRENT_USE = [
   "Clinician",
@@ -131,12 +132,6 @@ const HOW_FOUND = [
 const selects: SelectField[] = [
   { name: "based", label: "Where are you primarily based?", required: true, options: BASED },
   { name: "gender", label: "How do you describe your gender?", required: true, options: GENDER },
-  {
-    name: "firstNations",
-    label: "Are you of Aboriginal and/or Torres Strait Islander origin?",
-    required: true,
-    options: FIRST_NATIONS,
-  },
   { name: "age", label: "What is your age range?", required: true, options: AGE },
   {
     name: "clinicalProfession",
@@ -150,14 +145,6 @@ const selects: SelectField[] = [
     label: "Medical speciality",
     required: false,
     options: MEDICAL_SPECIALITY,
-    help: "Physicians only.",
-  },
-  {
-    name: "surgicalSpeciality",
-    label: "Surgical speciality",
-    required: false,
-    options: SURGICAL_SPECIALITY,
-    help: "Surgeons only.",
   },
 ];
 

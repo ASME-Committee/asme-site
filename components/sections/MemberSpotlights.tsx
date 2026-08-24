@@ -18,7 +18,7 @@ export function MemberSpotlights() {
         <Reveal className="max-w-2xl">
           <span className="eyebrow">The community</span>
           <h2 className="h-display mt-3 text-display-lg balance">
-            Real clinicians.<br />Real companies. Real cap tables.
+            Your people are<br />already here.
           </h2>
         </Reveal>
       </Container>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
+import { JoinCTA } from "@/components/sections/JoinCTA";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -62,6 +63,7 @@ export default function ProgramsPage() {
 
       {/* Outcomes & alumni */}
       <Testimonials />
+      <JoinCTA />
     </PageShell>
   );
 }
