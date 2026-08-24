@@ -77,10 +77,11 @@ export function BackedBy() {
               const quote = quoteFor(p);
               return (
                 <Reveal key={p.name} delay={i * 0.06}>
-                  <figure className="card flex flex-col gap-7 border-brand-blue/20 bg-brand-gradient-subtle p-8 md:flex-row md:items-center md:gap-10">
-                    <div className="flex items-center gap-4 md:w-64 md:shrink-0 md:flex-col md:items-start md:gap-0">
-                      <Avatar person={p} size={80} />
-                      <div className="min-w-0 md:mt-4">
+                  <figure className="card border-brand-blue/20 bg-brand-gradient-subtle p-6 md:p-7">
+                    <div className="flex flex-col gap-5 md:flex-row md:items-center md:gap-8">
+                    <div className="flex items-center gap-4 md:w-72 md:shrink-0">
+                      <Avatar person={p} size={64} />
+                      <div className="min-w-0">
                         <p className="font-display text-lg tracking-tight text-fg">{p.name}</p>
                         <p className="mt-0.5 text-xs text-fg-subtle pretty">{p.title}</p>
                         <div className="mt-2.5 flex items-center gap-2.5">
@@ -95,6 +96,17 @@ export function BackedBy() {
                       <blockquote className="border-t border-border pt-6 text-base leading-relaxed text-fg pretty md:border-l md:border-t-0 md:pl-10 md:pt-0">
                         &ldquo;{quote.quote}&rdquo;
                       </blockquote>
+                    )}
+                    </div>
+
+                    {p.bio && p.bio.length > 0 && (
+                      <div className="mt-6 max-w-3xl space-y-3 border-t border-border pt-5">
+                        {p.bio.map((para) => (
+                          <p key={para.slice(0, 32)} className="text-sm leading-relaxed text-fg-muted pretty">
+                            {para}
+                          </p>
+                        ))}
+                      </div>
                     )}
                   </figure>
                 </Reveal>
