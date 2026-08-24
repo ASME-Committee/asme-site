@@ -398,15 +398,17 @@ export const auscep = {
   // pilot, Cohorts 1 & 2). Numbers taken directly from the report; update when a
   // newer report is published.
   stats: [
+    { value: "152K", label: "Patient lives impacted" },
     { value: "157", label: "Clinicians participated to date" },
     { value: "$40M", label: "Funding secured" },
-    { value: "152,000", label: "Patient lives impacted" },
-    { value: "138", label: "New partnerships formed" },
   ],
   report: {
     label: "Read the AUSCEP Impact Report",
     href: "/auscep-impact-report-2024.pdf",
-    note: "Clinician total covers all four cohorts. Grant funding, lives impacted, and partnership figures are from AUSCEP's two-year pilot (Cohorts 1 & 2), as published in the 2024 Impact Report.",
+    // The linked PDF is the 2024 report, which covers only the first two
+    // cohorts, so its numbers are smaller than the ones shown above. The note
+    // exists to explain that gap to anyone who opens it.
+    note: "Figures cover AUSCEP's four cohorts, 2023 to 2026. The 2024 Impact Report linked below covers the first two.",
   },
 } as const;
 
