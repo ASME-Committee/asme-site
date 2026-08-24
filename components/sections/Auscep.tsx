@@ -1,7 +1,12 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
+import { ButtonLink } from "@/components/ui/Button";
 import { auscep } from "@/lib/content";
+import { asset } from "@/lib/asset";
 
 export function Auscep() {
   return (
@@ -9,27 +14,58 @@ export function Auscep() {
       <Container>
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <span className="eyebrow">{auscep.eyebrow}</span>
-            <h2 className="h-display mt-3 text-display-lg balance">
-              {auscep.title}
-              <span className="block text-fg-muted text-2xl md:text-3xl mt-3 font-normal tracking-tight">
-                {auscep.subtitle}
-              </span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="eyebrow">{auscep.eyebrow}</span>
+              {auscep.closed && <span className="chip">Program complete</span>}
+            </div>
+            <h2 className="mt-5">
+              <Image
+                src={asset(auscep.logo)}
+                alt={`${auscep.title}: ${auscep.subtitle.replace(/\.$/, "")}`}
+                width={338}
+                height={103}
+                className="h-auto w-full max-w-[300px]"
+                priority={false}
+              />
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-fg-muted pretty">
               {auscep.description}
             </p>
 
-            <ul className="mt-10 space-y-2 text-sm">
-              {auscep.outcomes.map((o) => (
-                <li
-                  key={o}
-                  className="flex gap-3 text-fg-muted before:mt-2 before:h-1 before:w-1 before:shrink-0 before:rounded-full before:bg-brand-blue"
-                >
-                  {o}
-                </li>
+            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8">
+              {auscep.stats.map((s) => (
+                <div key={s.label}>
+                  <dt className="text-3xl font-semibold tracking-tight text-fg md:text-4xl">
+                    {s.value}
+                  </dt>
+                  <dd className="mt-1 text-xs uppercase tracking-[0.14em] text-fg-subtle">
+                    {s.label}
+                  </dd>
+                </div>
               ))}
-            </ul>
+            </dl>
+
+            <p className="mt-6 text-xs leading-relaxed text-fg-subtle">{auscep.report.note}</p>
+
+            <div className="mt-4 flex flex-col items-start gap-4">
+              <ButtonLink
+                href={auscep.report.href}
+                variant="coral"
+                size="md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {auscep.report.label}
+                <ArrowRight className="h-4 w-4" />
+              </ButtonLink>
+              <Link
+                href="/community#directory"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-blue transition-colors hover:text-brand-blue-deep"
+              >
+                See the ventures AUSCEP alumni built
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
           </Reveal>
 
           <div className="lg:col-span-7 grid gap-3 sm:grid-cols-2">

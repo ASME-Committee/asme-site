@@ -1,127 +1,158 @@
 import type { Metadata } from "next";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import Image from "next/image";
+import { asset } from "@/lib/asset";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
+import { JoinCTA } from "@/components/sections/JoinCTA";
 import { People } from "@/components/sections/People";
-import { Endorsements } from "@/components/sections/Endorsements";
-import { ImpactStats } from "@/components/sections/ImpactStats";
-import { manifesto, positions, site, founderMessage } from "@/lib/content";
+import { FounderLetter } from "@/components/sections/FounderLetter";
+import { BackedBy } from "@/components/sections/BackedBy";
+import { visionPurpose, whoWeAre, goals, site, founderMessage } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "ASME is a not-for-profit home for clinicians using their training to make an impact at scale through entrepreneurship and innovation. Our story, people, positions, and impact.",
+    "ASME is a not-for-profit home for clinicians using their training to make an impact at scale through entrepreneurship and innovation. Why we were founded in 2023, our vision and purpose, and the people building it.",
 };
 
 export default function AboutPage() {
+  // Show the real portrait once the file exists in public/people;
+  // fall back to initials until then so no broken image ever renders.
+  const founderPortrait =
+    founderMessage.portrait &&
+    existsSync(join(process.cwd(), "public", founderMessage.portrait))
+      ? founderMessage.portrait
+      : null;
+
   return (
     <PageShell>
       <PageHeader
         eyebrow="About ASME"
-        title="A society for clinicians who build."
-        lead="A not-for-profit home for doctors, medical students, and clinicians using their training and experience to make an impact at scale on healthcare through entrepreneurship and innovation."
-        cta={{ label: "Join the community", href: site.joinUrl, external: true }}
+        title="Why we started, and who is building it."
+        lead="ASME was founded in 2023 by a clinician who had built a healthcare business the hard way, without a roadmap or a community. This is the story, the people, and what we are working toward."
+        cta={{ label: "Join ASME", href: site.joinPath }}
       />
 
-      {/* Our story */}
-      <section id="story" className="section relative">
+      {/* A message from the founder — opens the page: the personal "why" before
+          the institutional vision. Collapses to a short preview by default. */}
+      <section id="founder" className="section relative">
         <Container>
-          <Reveal className="max-w-3xl">
-            <span className="eyebrow">Our story &amp; mission</span>
-            <h2 className="h-display mt-3 text-display-lg balance">Why this society exists.</h2>
-            <p className="mt-6 text-xl leading-relaxed text-fg pretty">
-              ASME was founded on a simple belief: clinicians deserve a home where their passion for innovation is understood, supported, and amplified.
-            </p>
-            <div className="mt-6 space-y-5">
-              {manifesto.body.map((p) => (
-                <p key={p} className="text-lg leading-relaxed text-fg-muted pretty">
-                  {p}
-                </p>
-              ))}
+          <Reveal>
+            <div className="overflow-hidden rounded-3xl border border-border bg-brand-gradient-subtle shadow-soft">
+              <div className="grid md:grid-cols-5">
+                {/* Portrait + attribution */}
+                <div className="flex flex-col p-6 md:col-span-2 md:justify-center md:p-8">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border/60 shadow-soft">
+                    {founderPortrait ? (
+                      <Image
+                        src={asset(founderPortrait)}
+                        alt={founderMessage.photoAlt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 40vw"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <div
+                        aria-hidden
+                        className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_30%_30%,#2B58E0,#1B3FB4)] text-5xl font-semibold text-white"
+                      >
+                        {founderMessage.initials}
+                      </div>
+                    )}
+                  </div>
+                  <div className="mt-5">
+                    <p className="font-display text-lg tracking-tight text-fg">
+                      {founderMessage.name}
+                    </p>
+                    <p className="text-sm text-fg-subtle">{founderMessage.role}</p>
+                  </div>
+                </div>
+
+                {/* Letter */}
+                <div className="md:col-span-3 p-8 md:p-12 lg:p-14">
+                  <h2 className="h-display text-3xl tracking-tight md:text-4xl balance">
+                    {founderMessage.title}
+                  </h2>
+
+                  <blockquote className="mt-7 border-l-2 border-brand-blue pl-5 text-xl font-medium leading-snug text-fg balance md:text-2xl">
+                    {founderMessage.pullQuote}
+                  </blockquote>
+
+                  <FounderLetter paragraphs={founderMessage.paragraphs} />
+                </div>
+              </div>
             </div>
           </Reveal>
         </Container>
       </section>
 
-      {/* A message from the founder (draft) */}
-      <section id="founder" className="section relative">
+      {/* Who we are · Vision · Purpose · Goals */}
+      <section id="mission" className="section relative">
         <Container>
-          <Reveal className="mx-auto max-w-3xl">
-            <div className="card p-8 md:p-12">
-              <span className="eyebrow">A message from our founder</span>
-              <h2 className="h-display mt-3 text-3xl tracking-tight md:text-4xl balance">
-                {founderMessage.title}
-              </h2>
-              <div className="mt-6 space-y-5">
-                {founderMessage.paragraphs.map((p) => (
-                  <p key={p} className="text-lg leading-relaxed text-fg-muted pretty">
-                    {p}
-                  </p>
-                ))}
-              </div>
-              <div className="mt-8 flex items-center gap-4 border-t border-border pt-6">
-                <div
-                  aria-hidden
-                  className="flex h-12 w-12 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,#2B58E0,#1B3FB4)] text-sm font-semibold text-white shadow-soft"
-                >
-                  BC
-                </div>
-                <div>
-                  <p className="font-medium text-fg">{founderMessage.name}</p>
-                  <p className="text-sm text-fg-subtle">{founderMessage.role}</p>
-                </div>
-              </div>
-            </div>
+          <Reveal className="max-w-3xl">
+            <span className="eyebrow">Who we are</span>
+            <h2 className="h-display mt-3 text-display-lg balance">Why ASME exists.</h2>
+            <p className="mt-6 text-lg leading-relaxed text-fg-muted pretty">
+              {whoWeAre}
+            </p>
           </Reveal>
+
+          {/* Vision + Purpose */}
+          <div className="mt-12 grid gap-4 md:grid-cols-2">
+            <Reveal>
+              <article className="card h-full p-8 md:p-10">
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-blue">
+                  Our vision
+                </span>
+                <p className="mt-4 text-xl leading-relaxed text-fg pretty">
+                  {visionPurpose.vision}
+                </p>
+              </article>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <article className="card h-full p-8 md:p-10">
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-blue">
+                  Our purpose
+                </span>
+                <p className="mt-4 text-xl leading-relaxed text-fg pretty">
+                  {visionPurpose.purpose}
+                </p>
+              </article>
+            </Reveal>
+          </div>
+
+          {/* Goals */}
+          <div className="mt-4">
+            <Reveal>
+              <div className="card p-8 md:p-10">
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-blue">
+                  Our goals
+                </span>
+                <ol className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+                  {goals.map((goal, i) => (
+                    <li key={goal} className="flex gap-4">
+                      <span className="font-display text-lg font-semibold tabular-nums text-brand-blue">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-base leading-relaxed text-fg pretty">{goal}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </Reveal>
+          </div>
         </Container>
       </section>
 
       <People />
 
-      {/* Advocacy / Our Positions */}
-      <section id="positions" className="section relative">
-        <Container>
-          <Reveal className="max-w-2xl">
-            <span className="eyebrow">Advocacy &middot; Our positions</span>
-            <h2 className="h-display mt-3 text-display-lg balance">Where ASME stands.</h2>
-            <p className="mt-5 text-lg leading-relaxed text-fg-muted pretty">
-              Position statements and submissions on clinician-led innovation. This grows into its own section as advocacy becomes a core function.
-            </p>
-          </Reveal>
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {positions.map((p, i) => (
-              <Reveal key={p.title} delay={i * 0.06}>
-                <article className="card h-full p-7">
-                  <h3 className="font-display text-xl tracking-tight text-fg">{p.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-fg-muted pretty">{p.summary}</p>
-                  {p.placeholder && (
-                    <p className="mt-4 text-xs uppercase tracking-[0.14em] text-fg-subtle">
-                      Draft &mdash; add the full statement
-                    </p>
-                  )}
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </section>
+      <BackedBy />
 
-      <Endorsements subtle />
-      <ImpactStats />
-
-      {/* Media & press */}
-      <section id="media" className="section relative bg-surface-subtle">
-        <Container>
-          <Reveal className="max-w-2xl">
-            <span className="eyebrow">Media &amp; press</span>
-            <h2 className="h-display mt-3 text-display-lg balance">ASME in the news.</h2>
-            <p className="mt-5 text-lg leading-relaxed text-fg-muted pretty">
-              Press mentions and coverage will be listed here. Add logos and links as coverage lands.
-            </p>
-          </Reveal>
-        </Container>
-      </section>
+      <JoinCTA />
     </PageShell>
   );
 }

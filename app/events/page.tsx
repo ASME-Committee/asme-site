@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { Mail } from "lucide-react";
 import { PageShell } from "@/components/layout/PageShell";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { Container } from "@/components/ui/Container";
+import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { JoinCTA } from "@/components/sections/JoinCTA";
 import { Events } from "@/components/sections/Events";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Events",
   description:
-    "ASME events: founder and investor dinners, pitch nights, roundtables, workshops, webinars, and networking nights. Register for what is coming up.",
+    "A curated calendar of clinician-innovation events across Australia: conferences, hackathons, pitch nights, workshops, and webinars that ASME hosts or rates. Browse what is coming up, and revisit what you missed.",
 };
 
 export default function EventsPage() {
@@ -17,28 +20,50 @@ export default function EventsPage() {
     <PageShell>
       <PageHeader
         eyebrow="Events"
-        title="High-signal rooms, all year round."
-        lead="Time-bound events engineered for outcomes: first cheques, first hires, first customers. Register for what is coming up, and catch recaps from what you missed."
-        cta={{ label: "Join to get invites", href: site.joinUrl, external: true }}
+        title="Where clinician innovation happens."
+        lead="Conferences, pitch nights, roundtables, workshops, and webinars for clinicians building the future of healthcare. Browse what's coming up, and revisit what you missed."
+        cta={{
+          label: "Submit an event",
+          href: `mailto:${site.email}?subject=${encodeURIComponent(
+            "Event for the ASME calendar",
+          )}`,
+          variant: "coral",
+        }}
       />
 
       {/* Upcoming + recent (reuses the homepage Events section) */}
-      <Events />
+      <Events showFollowPrompt />
 
-      {/* Webinars & networking note */}
-      <section className="section relative bg-surface-subtle">
+      {/* Submit an event / follow for drops */}
+      <section className="section relative">
         <Container>
           <Reveal className="max-w-2xl">
-            <span className="eyebrow">Webinars &amp; networking nights</span>
+            <span className="eyebrow">Keep the calendar sharp</span>
             <h2 className="h-display mt-3 text-display-lg balance">
-              Online and in person.
+              Know of an event worth sharing?
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-fg-muted pretty">
-              Recordings of past webinars live in the Insights hub. Networking nights run in Sydney, Melbourne, and Brisbane. Members get first access to RSVPs.
+              Conferences, hackathons, pitch nights, or webinars that matter for
+              clinicians building in healthcare. Send it our way and we&rsquo;ll
+              consider it for the calendar. New events go out on LinkedIn first.
             </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <ButtonLink
+                href={`mailto:${site.email}?subject=${encodeURIComponent(
+                  "Event for the ASME calendar",
+                )}`}
+                variant="coral"
+                size="md"
+              >
+                <Mail className="h-4 w-4" />
+                Submit an event
+              </ButtonLink>
+            </div>
           </Reveal>
         </Container>
       </section>
+
+      <JoinCTA />
     </PageShell>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
@@ -21,37 +21,31 @@ export function Hero() {
 
       <Container className="relative">
         <div className="mx-auto max-w-4xl text-center">
-          <span className="chip">
-            <Sparkles className="h-3.5 w-3.5 text-brand-blue" />
-            {hero.eyebrow}
-          </span>
-
           {/* Headline is intentionally static. The drifting gradient mesh and
               counter-up metrics carry the motion in this section. */}
-          <h1 className="h-display mt-6 text-display-2xl balance">
-            <span className="text-fg">A home for</span>{" "}
-            <span className="text-gradient">clinician entrepreneurs.</span>
+          <h1 className="h-display text-display-2xl balance">
+            <span className="text-fg">{hero.headlineLead}</span>{" "}
+            <span className="text-gradient">{hero.headlineAccent}</span>
           </h1>
 
           <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-fg-muted md:text-xl pretty">
             {hero.sub}
           </p>
 
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="mt-10 flex justify-center">
             <ButtonLink
               href={hero.primaryCta.href}
               variant="primary"
               size="lg"
-              target="_blank"
-              rel="noopener noreferrer"
             >
               {hero.primaryCta.label}
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </ButtonLink>
-            <ButtonLink href={hero.secondaryCta.href} variant="secondary" size="lg">
-              {hero.secondaryCta.label}
-            </ButtonLink>
           </div>
+
+          <p className="mt-4 text-sm text-fg-subtle">
+            Free to join · Open to all clinicians · Under a minute to apply
+          </p>
         </div>
 
         <motion.div

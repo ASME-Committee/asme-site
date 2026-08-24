@@ -19,9 +19,22 @@ type Props = {
 
 export function AnimatedNumber({ value, duration = 1400 }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-15% 0px" });
+// `amount` rather than a negative margin: the hero metrics sit near the bottom
+// of the first screen, where a -15% margin never triggered and they rendered
+// as zeros until the visitor scrolled.
+  const inView = useInView(ref, { once: true, amount: 0.3 });
   const reduce = useReducedMotion();
   const [display, setDisplay] = useState<string>(reduce ? value : zeroLike(value));
+
+  // Fail safe. The zero placeholder reads as a real value for short numbers
+  // ("6" renders as "0"), so if the observer never fires (hidden tab, no
+  // IntersectionObserver, animation blocked) show the true number instead of
+  // leaving a false one on screen.
+  useEffect(() => {
+    if (inView || reduce) return;
+    const bail = setTimeout(() => setDisplay(value), 1200);
+    return () => clearTimeout(bail);
+  }, [inView, reduce, value]);
 
   useEffect(() => {
     if (!inView || reduce) {

@@ -5,6 +5,7 @@ const config: Config = {
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
     "./content/**/*.{ts,tsx,md,mdx}",
+    "./lib/**/*.{ts,tsx}",
   ],
   theme: {
     container: {

@@ -29,7 +29,7 @@ export function Nav() {
           : "bg-transparent border-b border-transparent",
       )}
     >
-      <Container className="flex h-16 items-center justify-between md:h-20">
+      <Container className="flex h-20 items-center justify-between md:h-24">
         <Link href="/" className="flex items-center gap-2 -ml-1">
           <LogoMark />
           <span className="sr-only">ASME, home</span>
@@ -77,12 +77,12 @@ export function Nav() {
 
         <div className="flex items-center gap-2">
           <ButtonLink
-            href={site.joinUrl}
+            href={site.joinPath}
             variant="primary"
-            size="sm"
+            size="lg"
             className="hidden sm:inline-flex"
           >
-            Join the community
+            Join ASME
           </ButtonLink>
           <button
             type="button"
@@ -140,13 +140,13 @@ export function Nav() {
             </div>
           ))}
           <ButtonLink
-            href={site.joinUrl}
+            href={site.joinPath}
             onClick={() => setOpen(false)}
             variant="primary"
-            size="sm"
+            size="lg"
             className="mt-2 self-start"
           >
-            Join the community
+            Join ASME
           </ButtonLink>
         </Container>
       </div>

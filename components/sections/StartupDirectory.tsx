@@ -23,7 +23,7 @@ export function StartupDirectory() {
     <section id="directory" className="section relative bg-surface-subtle">
       <Container>
         <Reveal className="max-w-2xl">
-          <span className="eyebrow">Startup directory</span>
+          <span className="eyebrow">Innovator Directory</span>
           <h2 className="h-display mt-3 text-display-lg balance">
             Ventures built by our members.
           </h2>
