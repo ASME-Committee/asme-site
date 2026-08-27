@@ -44,7 +44,7 @@ export function Hero() {
           </div>
 
           <p className="mt-4 text-sm text-fg-subtle">
-            Free to join · Open to all clinicians · Under a minute to apply
+            Free to join · Open to all clinicians · Two minutes to apply
           </p>
         </div>
 

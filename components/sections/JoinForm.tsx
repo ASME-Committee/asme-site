@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Combobox } from "@/components/ui/Combobox";
 import { ArrowRight, Check, Linkedin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -18,6 +19,7 @@ type SelectField = {
   label: string;
   required: boolean;
   options: string[];
+  searchable?: boolean;
   help?: string;
 };
 
@@ -115,18 +117,37 @@ const CURRENT_USE = [
   "Clinician",
   "Researcher",
   "Entrepreneur/Founder",
+  "Working in a startup",
+  "Working in the healthcare industry",
   "Investor",
   "Management/Strategy Consulting",
   "Advisor",
   "Medical student",
 ];
 
+// Each option should map to something ASME can do more or less of. "A colleague
+// told me" and "my hospital told me" are different levers, so they are split.
+// Ordered by ascending commitment. The one-off conversation leads deliberately:
+// opening with "Mentoring" makes people who would happily give an hour decide the
+// whole question is not for them.
+const CONTRIBUTE = [
+  "A one-off conversation to share your experience",
+  "Mentoring",
+  "Speaking at ASME events",
+  "Being featured in an innovator spotlight (LinkedIn or newsletter)",
+  "Contributing content, such as articles or interviews",
+  "Helping organise or host events",
+];
+
 const HOW_FOUND = [
-  "Personal connection",
-  "Email invitation",
+  "Personal connection or colleague",
   "LinkedIn",
-  "ASME or ASME related event",
-  "Facebook/other social media",
+  "Other social media",
+  "Email from ASME",
+  "An ASME event",
+  "An ASME program (AUSCEP or SPARC)",
+  "My hospital, university or college",
+  "Web search",
 ];
 
 const selects: SelectField[] = [
@@ -145,6 +166,9 @@ const selects: SelectField[] = [
     label: "Medical speciality",
     required: false,
     options: MEDICAL_SPECIALITY,
+    // 48 options is too many to scan in a native select, whose type-ahead only
+    // jumps to the first letter match.
+    searchable: true,
   },
 ];
 
@@ -163,10 +187,18 @@ function Label({ children, required }: { children: React.ReactNode; required?: b
 
 export function JoinForm() {
   const [uses, setUses] = useState<string[]>([]);
+  const [contributions, setContributions] = useState<string[]>([]);
+  const [otherContribution, setOtherContribution] = useState(false);
   const [done, setDone] = useState(false);
 
   function toggleUse(value: string) {
     setUses((prev) => (prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value]));
+  }
+
+  function toggleContribution(value: string) {
+    setContributions((prev) =>
+      prev.includes(value) ? prev.filter((v) => v !== value) : [...prev, value],
+    );
   }
 
   function handleSubmit(e: FormEvent) {
@@ -245,6 +277,15 @@ export function JoinForm() {
             <label key={f.name} className="block">
               <Label required={f.required}>{f.label}</Label>
               {f.help && <span className="-mt-1 mb-2 block text-xs text-fg-subtle">{f.help}</span>}
+              {f.searchable ? (
+                <Combobox
+                  name={f.name}
+                  options={f.options}
+                  required={f.required}
+                  placeholder="Start typing to search"
+                  className={inputClass}
+                />
+              ) : (
               <select
                 name={f.name}
                 required={f.required}
@@ -264,6 +305,7 @@ export function JoinForm() {
                   </option>
                 ))}
               </select>
+              )}
             </label>
           ))}
 
@@ -307,6 +349,83 @@ export function JoinForm() {
             </div>
           </fieldset>
 
+          {/* Contribution interest. Optional on purpose: the site promises
+              "two minutes to apply", and optional ticks are more honest than
+              ones chosen to get past a required field. */}
+          <fieldset>
+            <Label>Would you like to contribute to ASME in any of these ways?</Label>
+            <span className="-mt-1 mb-3 block text-xs text-fg-subtle">
+              Optional. Select as many as you like. Nothing here is a commitment, and we will
+              always ask before putting your name to anything.
+            </span>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {CONTRIBUTE.map((c) => {
+                const checked = contributions.includes(c);
+                return (
+                  <label
+                    key={c}
+                    className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm transition-colors ${
+                      checked
+                        ? "border-brand-blue bg-brand-blue/5 text-fg"
+                        : "border-border bg-surface-elevated text-fg-muted hover:border-border-strong"
+                    }`}
+                  >
+                    <span
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                        checked ? "border-brand-blue bg-brand-blue text-white" : "border-border-strong"
+                      }`}
+                    >
+                      {checked && <Check className="h-3.5 w-3.5" />}
+                    </span>
+                    <input
+                      type="checkbox"
+                      name="contribute"
+                      value={c}
+                      checked={checked}
+                      onChange={() => toggleContribution(c)}
+                      className="sr-only"
+                    />
+                    {c}
+                  </label>
+                );
+              })}
+
+              <label
+                className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-sm transition-colors ${
+                  otherContribution
+                    ? "border-brand-blue bg-brand-blue/5 text-fg"
+                    : "border-border bg-surface-elevated text-fg-muted hover:border-border-strong"
+                }`}
+              >
+                <span
+                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                    otherContribution
+                      ? "border-brand-blue bg-brand-blue text-white"
+                      : "border-border-strong"
+                  }`}
+                >
+                  {otherContribution && <Check className="h-3.5 w-3.5" />}
+                </span>
+                <input
+                  type="checkbox"
+                  checked={otherContribution}
+                  onChange={() => setOtherContribution((v) => !v)}
+                  className="sr-only"
+                />
+                Something else
+              </label>
+            </div>
+
+            {otherContribution && (
+              <input
+                name="contributeOther"
+                type="text"
+                placeholder="What did you have in mind?"
+                className={`${inputClass} mt-2`}
+              />
+            )}
+          </fieldset>
+
           {/* How found */}
           <label className="block">
             <Label required>How did you find out about ASME?</Label>
@@ -336,9 +455,6 @@ export function JoinForm() {
               Submit application
               <ArrowRight className="h-4 w-4" />
             </Button>
-            <p className="mt-4 text-xs text-fg-subtle">
-              Free to join. We&rsquo;ll only use your details to welcome you into ASME.
-            </p>
           </div>
         </form>
       </Container>

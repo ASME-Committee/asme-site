@@ -746,21 +746,9 @@ export const endorsements: Endorsement[] = [
   },
   {
     quote:
-      "As someone that has chosen a career in health entrepreneurship over clinical medicine, I see ASME as much needed to help clinicians understand the full breadth of career options in front of them.",
-    name: "Dr. Mike Caristo",
-    role: "Co-founder, Genesis Capital",
-  },
-  {
-    quote:
-      "Medicine and healthcare in Australia must embrace the power of enterprise and the private sector in order to optimise outcomes for the community. This has not been done adequately in Australia to date, so ASME offers a critical opportunity to grow a community of individuals who will ultimately deliver better outcomes locally and around the world.",
-    name: "Professor Vlado Perkovic",
-    role: "Former Dean of Medicine, UNSW",
-  },
-  {
-    quote:
-      "ASME is a great initiative for medical graduates and doctors who would like to become entrepreneurs and impact healthcare at scale.",
-    name: "Dr. Ben Hurst",
-    role: "Founder, HotDoc",
+      "When clinicians and researchers come together, great research can be translated into innovation that transforms patient care.",
+    name: "Professor Sharon Lewin AO",
+    role: "Director, Doherty Institute",
   },
   {
     quote:
@@ -770,9 +758,27 @@ export const endorsements: Endorsement[] = [
   },
   {
     quote:
-      "When clinicians and researchers come together, great research can be translated into innovation that transforms patient care.",
-    name: "Professor Sharon Lewin",
-    role: "Director, Doherty Institute",
+      "Clinicians see the problems in healthcare every day. Giving them the opportunity and the skills to turn those observations into innovation is one of the best ways to improve patient care.",
+    name: "Professor Mark Cook AO",
+    role: "Chief Medical Officer, EpiMinder",
+  },
+  {
+    quote:
+      "As someone that has chosen a career in health entrepreneurship over clinical medicine, I see ASME as much needed to help clinicians understand the full breadth of career options in front of them.",
+    name: "Dr. Mike Caristo",
+    role: "Co-founder, Genesis Capital",
+  },
+  {
+    quote:
+      "Medicine and healthcare in Australia must embrace the power of enterprise and the private sector in order to optimise outcomes for the community\u2026 ASME offers a critical opportunity to grow a community of individuals who will ultimately deliver better outcomes locally and around the world.",
+    name: "Professor Vlado Perkovic",
+    role: "Former Dean of Medicine, UNSW",
+  },
+  {
+    quote:
+      "ASME is a great initiative for medical graduates and doctors who would like to become entrepreneurs and impact healthcare at scale.",
+    name: "Dr. Ben Hurst",
+    role: "Founder, HotDoc",
   },
   {
     quote:
@@ -850,19 +856,22 @@ export type Person = {
   /** Short profile, one string per paragraph. Only the patron feature card
    *  renders it; the grid cards stay uniform. */
   bio?: string[];
+  /** Substantive role outside ASME. "Committee Member" alone says nothing about
+   *  why someone should be trusted; this is what does the credibility work. */
+  externalRole?: string;
 };
 
 export const people: Person[] = [
   // Team
-  { name: "Dr. Brandon Carp", title: "President & Founder", group: "Team", initials: "BC", photo: "/team/brandon-carp.png", linkedin: "https://www.linkedin.com/in/dr-brandon-carp-5819b0a/" },
   { name: "Matt Hallam", title: "Chief Executive Officer", group: "Team", initials: "MH", photo: "/team/matt-hallam.png", linkedin: "https://www.linkedin.com/in/matt-hallam-88572131/" },
   { name: "Masha Pelipas", title: "Program Delivery", group: "Team", initials: "MP", photo: "/team/masha-pelipas.png", linkedin: "https://www.linkedin.com/in/mariapelipas/" },
   { name: "Romy Blecher", title: "Marketing and Operations", group: "Team", initials: "RB", photo: "/team/romy-blecher.jpg" },
   { name: "Jack Edwards", title: "Community Engagement", group: "Team", initials: "JE", photo: "/team/jack-edwards.jpg" },
-  { name: "Dr. Anna Barker", title: "Company Secretary", group: "Team", initials: "AB", photo: "/team/anna-barker.jpg", linkedin: "https://www.linkedin.com/in/anna-barker-64649a60/" },
-  { name: "Dr. Lior Rauchberger", title: "Treasurer", group: "Team", initials: "LR", photo: "/team/lior-rauchberger.png", linkedin: "https://www.linkedin.com/in/lior-rauchberger-2401b64/" },
-  { name: "Dr. Simon Kos", title: "Committee Member", group: "Team", initials: "SK", photo: "/team/simon-kos.png", linkedin: "https://www.linkedin.com/in/simonkos/" },
-  { name: "Dr. Anu Ganugapati", title: "Committee Member", group: "Team", initials: "AG", photo: "/team/anu-ganugapati.jpeg", linkedin: "https://www.linkedin.com/in/dr-anu-ganugapati-🩺-3b330a248/" },
+  { name: "Dr. Brandon Carp", title: "President & Founder", group: "Team", initials: "BC", photo: "/team/brandon-carp.png", linkedin: "https://www.linkedin.com/in/dr-brandon-carp-5819b0a/", externalRole: "Co-founder, Unified Healthcare Group (UHG)" },
+  { name: "Dr. Anna Barker", title: "Company Secretary", group: "Team", initials: "AB", photo: "/team/anna-barker.jpg", linkedin: "https://www.linkedin.com/in/anna-barker-64649a60/", externalRole: "EGM, Hammond Innovations" },
+  { name: "Dr. Lior Rauchberger", title: "Treasurer", group: "Team", initials: "LR", photo: "/team/lior-rauchberger.png", linkedin: "https://www.linkedin.com/in/lior-rauchberger-2401b64/", externalRole: "CEO, myDNA. Founder, Vivi Education" },
+  { name: "Dr. Simon Kos", title: "Committee Member", group: "Team", initials: "SK", photo: "/team/simon-kos.png", linkedin: "https://www.linkedin.com/in/simonkos/", externalRole: "Global CMO, Heidi" },
+  { name: "Dr. Anu Ganugapati", title: "Committee Member", group: "Team", initials: "AG", photo: "/team/anu-ganugapati.jpeg", linkedin: "https://www.linkedin.com/in/dr-anu-ganugapati-🩺-3b330a248/", externalRole: "Founder, StatDoctor" },
   // Patrons
   {
     name: "Dr. Sam Hupert",
@@ -878,8 +887,9 @@ export const people: Person[] = [
     ],
   },
   // Ambassadors
-  { name: "Prof. Sharon Lewin", title: "Director, Doherty Institute", group: "Ambassador", initials: "SL" },
+  { name: "Prof. Sharon Lewin AO", title: "Director, Doherty Institute", group: "Ambassador", initials: "SL" },
   { name: "Dr. Katharine Giles", title: "CEO, OncoRes Medical", group: "Ambassador", initials: "KG", photo: "/team/katharine-giles.jpg", linkedin: "https://www.linkedin.com/in/katharine-giles-64999a8/" },
+  { name: "Prof. Mark Cook AO", title: "Chief Medical Officer, EpiMinder", group: "Ambassador", initials: "MC" },
 ];
 
 /** ASME's systems-change advocacy, organised by the institutions that decide

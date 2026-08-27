@@ -7,7 +7,7 @@ import { site } from "@/lib/content";
 const bullets = [
   "Free to join.",
   "No clinical-society dues.",
-  "Under a minute to apply.",
+  "Two minutes to apply.",
 ];
 
 /**

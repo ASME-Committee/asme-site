@@ -36,27 +36,34 @@ export function BackedBy() {
 
   const quoteFor = (p: Person) => endorsements.find((e) => sameHuman(e.name, p.name));
 
+  // Grid order follows `endorsements`, so the running order lives in one place
+  // rather than being an artifact of which array somebody happens to sit in.
+  // Roster people are enriched from their entry; anyone without a quote is
+  // appended at the end.
   const cards: Card[] = [
-    ...roster
-      .filter((p) => p.group !== "Patron")
-      .map((p) => {
-        const quote = quoteFor(p);
+    ...endorsements
+      .filter((e) => !patrons.some((p) => sameHuman(e.name, p.name)))
+      .map((e) => {
+        const person = roster.find((p) => sameHuman(e.name, p.name));
         return {
-          name: quote?.name ?? p.name,
-          role: quote?.role ?? p.title,
-          quote: quote?.quote,
-          badge: BADGES[p.group],
-          linkedin: p.linkedin,
+          name: e.name,
+          role: e.role,
+          quote: e.quote,
+          badge: person ? BADGES[person.group] : e.badge,
+          linkedin: person?.linkedin,
+          inMemoriam: e.inMemoriam,
         };
       }),
-    ...endorsements
-      .filter((e) => !roster.some((p) => sameHuman(e.name, p.name)))
-      .map((e) => ({
-        name: e.name,
-        role: e.role,
-        quote: e.quote,
-        badge: e.badge,
-        inMemoriam: e.inMemoriam,
+    ...roster
+      .filter(
+        (p) =>
+          p.group !== "Patron" && !endorsements.some((e) => sameHuman(e.name, p.name)),
+      )
+      .map((p) => ({
+        name: p.name,
+        role: p.title,
+        badge: BADGES[p.group],
+        linkedin: p.linkedin,
       })),
   ];
 
@@ -116,7 +123,7 @@ export function BackedBy() {
         )}
 
         {/* Everyone else, on one uniform tile. */}
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((c, i) => (
             <Reveal key={c.name} delay={i * 0.05}>
               <figure className="card flex h-full flex-col p-6">

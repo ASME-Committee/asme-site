@@ -67,6 +67,11 @@ export function People() {
                         )}
                         <h4 className="mt-5 font-medium text-fg">{p.name}</h4>
                         <p className="mt-0.5 text-sm text-fg-subtle">{p.title}</p>
+                        {p.externalRole && (
+                          <p className="mt-2 border-t border-border pt-2 text-xs leading-relaxed text-fg-muted pretty">
+                            {p.externalRole}
+                          </p>
+                        )}
                         {p.linkedin && (
                           <a
                             href={p.linkedin}

@@ -15,7 +15,7 @@ export default function JoinPage() {
       <PageHeader
         eyebrow="Membership"
         title="Join ASME."
-        lead="Welcome to the Australian Society for Medical Entrepreneurship & Innovation. Membership is free and takes less than a minute to complete."
+        lead="ASME is Australia's clinician-led community for medical entrepreneurship and innovation. Membership is free and connects you with peers, mentors, events, and hands-on programmes like AUSCEP and SPARC. Joining takes two minutes."
       />
       <JoinForm />
     </PageShell>
